@@ -10,6 +10,7 @@ import {
   MessageCircle, MoveRight, Play, Ruler, ShieldCheck, Sparkles, X
 } from "lucide-react";
 import { artigos, type Artigo } from "./content/artigos";
+import { REGRAS, simular } from "./simulador";
 
 const hero = "/assets/alta-vista-hero.webp";
 const interior = "/assets/alta-vista-interior.webp";
@@ -20,7 +21,6 @@ const mapUrl = "https://maps.app.goo.gl/Qcok5Cx8K5L3pjT76";
 const whatsapp = "https://wa.me/5551995063600?text=Ol%C3%A1%2C%20quero%20conhecer%20as%20unidades%20do%20Residencial%20Alta%20Vista.";
 const tableFile = "/assets/Res Alta Vista - Tabela de Preco.pdf";
 const plantaFile = "/assets/planta.webp";
-const guiaFile = "/assets/guia_da_mudanca_tranquila.pdf";
 const droneFile = "/assets/drone.mp4";
 const galleryPhotos = {
   fachada2: "/assets/gallery-fachada2.webp",
@@ -126,7 +126,7 @@ const unitPrices = units.map(unit => priceNumber(unit.price));
 
 type Article = Artigo;
 const articles = artigos;
-export const staticRoutes = ["/", "/residencial", "/apartamentos", "/disponibilidade", "/localizacao", "/materiais", "/blog", "/contato", "/privacidade"];
+export const staticRoutes = ["/", "/residencial", "/apartamentos", "/disponibilidade", "/localizacao", "/materiais", "/blog", "/contato", "/privacidade", "/simulador"];
 
 function Brand({ light = false }: { light?: boolean }) {
   return <Link href="/" className={`brand ${light ? "brand-light" : ""}`} aria-label="Residencial Alta Vista — início">
@@ -156,7 +156,7 @@ function Footer() {
     <div className="container footer-grid">
       <div><Brand light /><p className="footer-copy">Um jeito mais alto de viver Marau.<br />Apartamentos prontos para morar ou investir.</p></div>
       <div><p className="footer-label">NAVEGAÇÃO</p><div className="footer-links"><Link href="/residencial">O Residencial</Link><Link href="/apartamentos">Apartamentos</Link><Link href="/localizacao">Localização</Link><Link href="/blog">Blog</Link></div></div>
-      <div><p className="footer-label">MATERIAIS</p><div className="footer-links"><Link href="/materiais">Baixar materiais</Link><a href={tableFile} download>Tabela comercial PDF</a><a href={plantaFile} download>Planta do apartamento</a></div></div>
+      <div><p className="footer-label">MATERIAIS</p><div className="footer-links"><Link href="/materiais">Baixar materiais</Link><a href={tableFile} download>Tabela comercial PDF</a><a href={plantaFile} download>Planta do apartamento</a><Link href="/simulador">Simular parcela</Link></div></div>
       <div><p className="footer-label">ATENDIMENTO</p><div className="footer-contact"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href="mailto:fzmarau@gmail.com">fzmarau@gmail.com</a><a href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noreferrer"><Instagram size={15} /> Instagram</a></div></div>
     </div>
     <div className="container footer-bottom"><span className="footer-builder"><img src="/assets/fz-construtora-logo.png" alt="Fioravanso e Zanchet Construtora" className="footer-builder-logo" width="86" height="90" /> Uma construção Fioravanso e Zanchet</span><span>© 2026 Residencial Alta Vista</span><span>CNPJ 32.149.799/0001-79</span><Link href="/privacidade">Política de privacidade</Link></div>
@@ -313,12 +313,75 @@ function ApartmentsPage() { useDocumentMeta("Apartamentos de 76,90 m² com suít
 function Spec({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) { return <div className="spec"><span>{icon}</span><small>{label}</small><strong>{value}</strong></div>; }
 function FAQ() { const rows = [["O edifício está pronto?", "Sim. O edifício está pronto, com documentação regular e já possui moradores."], ["Quais são as condições de compra?", "As unidades podem ser adquiridas à vista ou com 20% de entrada mais financiamento bancário."], ["Os apartamentos são iguais?", `Sim. As ${numWords.f[units.length]} unidades anunciadas possuem a mesma configuração de apartamento.`], ["Como agendar uma visita?", "Fale diretamente com Leonardo S. Fioravanso pelo WhatsApp para combinar o melhor horário."]]; const [open, setOpen] = useState(0); return <div className="faq">{rows.map(([q, a], i) => <div className={`faq-row ${open === i ? "open" : ""}`} key={q}><button onClick={() => setOpen(open === i ? -1 : i)}><span>{q}</span><ChevronDown size={19} /></button>{open === i && <p>{a}</p>}</div>)}</div>; }
 
-function AvailabilityPage() { useDocumentMeta("Unidades disponíveis e preços | Residencial Alta Vista", `Confira as ${units.length} unidades prontas do Residencial Alta Vista em Marau/RS, com condição especial de pagamento e tabela oficial para download.`, "/disponibilidade"); return <Layout><PageHero kind="disponibilidade" eyebrow="UNIDADES DISPONÍVEIS" title="Escolha o andar. O próximo passo é seu." copy={`${capitalize(numWords.m[units.length])} apartamentos prontos, com a mesma planta e condições claras para uma decisão segura.`} image={hero} /><section className="section-pad availability-page"><div className="container"><SoldProgress /><div className="notice"><ShieldCheck size={20} /><p><strong>Imóvel pronto e documentado.</strong> Consulte a disponibilidade atual diretamente com a construtora.</p></div><div className="unit-table">{units.map(unit => <div className="unit-row" id={unit.id} key={unit.id}><div><span className="unit-id">{unit.id}</span><div><small>{unit.floor}</small><strong>{unit.position}</strong></div></div><div className="unit-price-block"><span className="unit-price-tag">Condição especial</span><span className="unit-old-price">De {unit.listPrice}</span><strong className="unit-price">{unit.price}</strong></div><WhatsAppButton className="button button-outline">Tenho interesse <ArrowUpRight size={15} /></WhatsAppButton></div>)}</div><div className="payment-grid"><div><Eyebrow>CONDIÇÕES DE PAGAMENTO</Eyebrow><h3>Direto ao ponto.</h3><p>Pagamento à vista ou 20% de entrada mais financiamento bancário. Para detalhes e simulação, fale com a construtora.</p></div><div className="pdf-callout"><FileText size={25} /><div><strong>Consulte a tabela completa</strong><span>PDF oficial de preços e condições</span></div><a href={tableFile} download aria-label="Baixar tabela comercial"><Download size={19} /></a></div></div></div></section></Layout>; }
+function AvailabilityPage() { useDocumentMeta("Unidades disponíveis e preços | Residencial Alta Vista", `Confira as ${units.length} unidades prontas do Residencial Alta Vista em Marau/RS, com condição especial de pagamento e tabela oficial para download.`, "/disponibilidade"); return <Layout><PageHero kind="disponibilidade" eyebrow="UNIDADES DISPONÍVEIS" title="Escolha o andar. O próximo passo é seu." copy={`${capitalize(numWords.m[units.length])} apartamentos prontos, com a mesma planta e condições claras para uma decisão segura.`} image={hero} /><section className="section-pad availability-page"><div className="container"><SoldProgress /><div className="notice"><ShieldCheck size={20} /><p><strong>Imóvel pronto e documentado.</strong> Consulte a disponibilidade atual diretamente com a construtora.</p></div><div className="unit-table">{units.map(unit => <div className="unit-row" id={unit.id} key={unit.id}><div><span className="unit-id">{unit.id}</span><div><small>{unit.floor}</small><strong>{unit.position}</strong></div></div><div className="unit-price-block"><span className="unit-price-tag">Condição especial</span><span className="unit-old-price">De {unit.listPrice}</span><strong className="unit-price">{unit.price}</strong></div><WhatsAppButton className="button button-outline">Tenho interesse <ArrowUpRight size={15} /></WhatsAppButton></div>)}</div><div className="payment-grid"><div><Eyebrow>CONDIÇÕES DE PAGAMENTO</Eyebrow><h3>Direto ao ponto.</h3><p>Pagamento à vista ou 20% de entrada mais financiamento bancário. <Link href="/simulador" className="arrow-link">Simule a sua parcela <ArrowUpRight size={15} /></Link></p></div><div className="pdf-callout"><FileText size={25} /><div><strong>Consulte a tabela completa</strong><span>PDF oficial de preços e condições</span></div><a href={tableFile} download aria-label="Baixar tabela comercial"><Download size={19} /></a></div></div></div></section></Layout>; }
 
 function LocationPage() { useDocumentMeta("Localização em Marau/RS | Residencial Alta Vista", "Rua A, nº 46, Marau/RS. Perto de escolas, hospital, praças e comércio. Veja o mapa e os pontos de interesse do entorno do Alta Vista.", "/localizacao"); return <Layout><PageHero kind="localizacao" eyebrow="MARAU / RS" title="Um endereço conectado ao que importa." copy="Rua A, nº 46. Próximo da vida urbana, dos serviços e dos espaços que fazem Marau acontecer." image={cityAerial} /><section className="section-pad"><div className="container location-grid"><div><SectionTitle eyebrow="NO ENTORNO" title="A cidade por perto. O horizonte também." copy="O Alta Vista está em uma região que aproxima educação, saúde, lazer, gastronomia e áreas verdes da sua rotina." /><div className="places"><a href={mapsSearch(pointsOfInterest[1].query)} target="_blank" rel="noreferrer"><Landmark /> Escola Estadual de Ensino Médio Anchieta <ExternalLink size={14} /></a><a href={mapsSearch(pointsOfInterest[0].query)} target="_blank" rel="noreferrer"><ShieldCheck /> Hospital Cristo Redentor <ExternalLink size={14} /></a><a href={mapsSearch(pointsOfInterest[2].query)} target="_blank" rel="noreferrer"><MapPin /> Praça Central <ExternalLink size={14} /></a><a href={mapsSearch(pointsOfInterest[3].query)} target="_blank" rel="noreferrer"><MapPin /> Parque Lauro Ricieri Bortolon <ExternalLink size={14} /></a><a href={mapsSearch(pointsOfInterest[4].query)} target="_blank" rel="noreferrer"><Sparkles /> AABB Marau <ExternalLink size={14} /></a></div></div><div className="map-card"><iframe className="site-map" title="Mapa do Residencial Alta Vista em Marau" src="https://www.google.com/maps?q=-28.4343386,-52.2095211&z=15&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><div className="map-caption"><MapPin size={15} /> Residencial Alta Vista · Rua A, nº 46</div><a href={mapUrl} target="_blank" rel="noreferrer" className="button button-dark">Abrir no Google Maps <ExternalLink size={16} /></a></div></div></section><section className="section-pad signage-section"><div className="container signage-grid"><img src="/assets/logo-altavista.webp" alt="Placa de identificação do Residencial Alta Vista, nº 46" className="signage-image" /><div><Eyebrow>ENDEREÇO CONFIRMADO</Eyebrow><h3>Fácil de achar, fácil de reconhecer.</h3><p>A entrada do edifício já está identificada — Residencial Alta Vista, número 46, Rua A.</p></div></div></section></Layout>; }
 
-function MaterialsPage() { useDocumentMeta("Materiais para download | Residencial Alta Vista", "Baixe a tabela comercial, a planta do apartamento, o guia da mudança e assista ao vídeo de drone do Residencial Alta Vista.", "/materiais"); return <Layout><PageHero kind="materiais" eyebrow="MATERIAIS" title="Tudo o que você precisa para decidir com clareza." copy="Materiais oficiais do Residencial Alta Vista para compradores, parceiros e corretores." image={interior} /><section className="section-pad"><div className="container materials-list"><Material icon={<FileText />} title="Tabela comercial" description={`Preços e condições oficiais das ${numWords.f[units.length]} unidades anunciadas.`} href={tableFile} label="Baixar PDF" /><Material icon={<Ruler />} title="Planta do apartamento" description="Visualize a distribuição dos ambientes e a configuração do imóvel." href={plantaFile} label="Baixar planta" /><Material icon={<Sparkles />} title="Guia da mudança tranquila" description="Um material da construtora para preparar a chegada ao novo endereço." href={guiaFile} label="Baixar guia" /><Material icon={<Play />} title="Vídeo de drone" description="Conheça o edifício e o entorno em uma perspectiva aérea." href={droneFile} label="Abrir vídeo" /></div></section></Layout>; }
-function Material({ icon, title, description, href, label }: { icon: React.ReactNode; title: string; description: string; href: string; label: string }) { return <a className="material-row" href={href} download={label !== "Abrir vídeo"}><span className="material-icon">{icon}</span><span className="material-copy"><strong>{title}</strong><p>{description}</p></span><span className="material-action">{label} <ArrowUpRight size={16} /></span></a>; }
+function MaterialsPage() { useDocumentMeta("Materiais para download | Residencial Alta Vista", "Simule a parcela, baixe a tabela e a planta, leia os guias do financiamento, da planta e da mudança e assista ao vídeo de drone do Alta Vista.", "/materiais"); return <Layout><PageHero kind="materiais" eyebrow="MATERIAIS" title="Tudo o que você precisa para decidir com clareza." copy="Materiais oficiais do Residencial Alta Vista para compradores, parceiros e corretores." image={interior} /><section className="section-pad"><div className="container materials-list"><Material icon={<Landmark />} title="Simulador de parcela" description="Descubra a faixa do Minha Casa Minha Vida, a entrada e a parcela estimada para o seu caso." href="/simulador" label="Simular" /><Material icon={<FileText />} title="Tabela comercial" description={`Preços e condições oficiais das ${numWords.f[units.length]} unidades anunciadas.`} href={tableFile} label="Baixar PDF" /><Material icon={<Ruler />} title="Planta do apartamento" description="Visualize a distribuição dos ambientes e a configuração do imóvel." href={plantaFile} label="Baixar planta" /><Material icon={<Landmark />} title="Guia do financiamento com FGTS" description="Seu apartamento pronto com FGTS, em 5 passos: faixa, entrada, parcela e documentos." href="/guias/financiamento-com-fgts/" label="Abrir guia" /><Material icon={<Ruler />} title="Planta comentada" description="Os 76,90 m² ambiente por ambiente e os 4 apartamentos lado a lado: andar, vista e preço." href="/guias/planta-comentada/" label="Abrir guia" /><Material icon={<Sparkles />} title="Guia da mudança tranquila" description="Checklist em 7 etapas, do 60º dia até a primeira semana no apartamento novo." href="/guias/guia-da-mudanca/" label="Abrir guia" /><Material icon={<Play />} title="Vídeo de drone" description="Conheça o edifício e o entorno em uma perspectiva aérea." href={droneFile} label="Abrir vídeo" /></div></section></Layout>; }
+function Material({ icon, title, description, href, label }: { icon: React.ReactNode; title: string; description: string; href: string; label: string }) { return <a className="material-row" href={href} download={/\.(pdf|webp)$/.test(href)}><span className="material-icon">{icon}</span><span className="material-copy"><strong>{title}</strong><p>{description}</p></span><span className="material-action">{label} <ArrowUpRight size={16} /></span></a>; }
+
+const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const soDigitos = (v: string) => Number(v.replace(/\D/g, "")) || 0;
+const andares = Array.from(new Map(units.map(u => [u.floor, priceNumber(u.price)])).entries());
+
+function CampoValor({ label, valor, onChange, dica }: { label: string; valor: number; onChange: (v: number) => void; dica?: string }) {
+  return <label className="sim-campo">{label}<span className="sim-moeda"><i>R$</i><input inputMode="numeric" value={valor ? valor.toLocaleString("pt-BR") : ""} onChange={e => onChange(soDigitos(e.target.value))} placeholder="0" /></span>{dica && <small>{dica}</small>}</label>;
+}
+
+function SimuladorPage() {
+  useDocumentMeta("Simule sua parcela pelo Minha Casa Minha Vida | Residencial Alta Vista", "Descubra a faixa do Minha Casa Minha Vida, a entrada e a parcela estimada para comprar um apartamento pronto no Alta Vista, em Marau/RS.", "/simulador");
+  const [andar, setAndar] = useState(andares[0]?.[0] ?? "");
+  const preco = andares.find(([a]) => a === andar)?.[1] ?? 0;
+  const [renda, setRenda] = useState(0);
+  const [idade, setIdade] = useState(0);
+  const [entrada, setEntrada] = useState(Math.round((andares[0]?.[1] ?? 0) * 0.2));
+  const [entradaMexida, setEntradaMexida] = useState(false);
+  const trocarAndar = (a: string) => { setAndar(a); if (!entradaMexida) setEntrada(Math.round((andares.find(([x]) => x === a)?.[1] ?? 0) * 0.2)); };
+  const s = simular({ preco, renda, idade, entrada });
+  const f4 = REGRAS.faixa4;
+  const pct = (v: number) => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "% ao ano";
+  return <Layout><PageHero kind="simulador" eyebrow="SIMULADOR · MINHA CASA MINHA VIDA" title="Descubra quanto fica a sua parcela no Alta Vista." copy="80% de quem comprou no Alta Vista financiou pelo Minha Casa Minha Vida. Faça a sua conta em um minuto." image={hero} />
+    <section className="section-pad sim-section"><div className="container sim-grid">
+      <form className="sim-form" onSubmit={e => e.preventDefault()} aria-label="Dados da simulação">
+        <Eyebrow>SEUS DADOS</Eyebrow>
+        <fieldset className="sim-andares"><legend>Qual apartamento?</legend>{andares.map(([a, p]) => <label key={a} className={andar === a ? "ativo" : ""}><input type="radio" name="andar" checked={andar === a} onChange={() => trocarAndar(a)} /><strong>{a}</strong><span>{reais(p)}</span></label>)}</fieldset>
+        <CampoValor label="Renda bruta mensal da família" valor={renda} onChange={setRenda} dica="Some a renda de quem vai financiar junto (casal, pais e filhos)." />
+        <label className="sim-campo">Idade de quem tem mais idade no financiamento<input inputMode="numeric" value={idade || ""} onChange={e => setIdade(soDigitos(e.target.value))} placeholder="Ex.: 32" maxLength={2} /></label>
+        <CampoValor label="Quanto você tem para a entrada" valor={entrada} onChange={v => { setEntrada(v); setEntradaMexida(true); }} dica="Pode somar o saldo do FGTS de cada pessoa do financiamento." />
+      </form>
+      <div className="sim-resultado" aria-live="polite">
+        {!s ? <div className="sim-vazio"><Landmark size={26} /><strong>Preencha a renda e a idade</strong><p>O resultado aparece aqui na hora, com a faixa do programa, a entrada e a parcela estimada.</p></div> : <>
+          <span className={`sim-selo ${s.linha}`}>{s.linha === "mcmv" ? "Minha Casa Minha Vida · Faixa 4" : "Financiamento pela Caixa (SBPE)"}</span>
+          {s.financiado === 0 ? <p className="sim-destaque">Com essa entrada você compra à vista. Fale com a construtora para combinar a melhor condição.</p> : <>
+            <p className="sim-rotulo">1ª parcela estimada</p>
+            <strong className="sim-parcela">{reais(s.primeira)}</strong>
+            <p className="sim-sub">e cai todo mês até cerca de {reais(s.ultima)} na última (tabela SAC)</p>
+            <dl className="sim-lista">
+              <div><dt>Valor financiado</dt><dd>{reais(s.financiado)}</dd></div>
+              <div><dt>Entrada</dt><dd>{reais(preco - s.financiado)}</dd></div>
+              <div><dt>Prazo</dt><dd>{Math.floor(s.prazo / 12)} anos{s.prazo % 12 ? ` e ${s.prazo % 12} meses` : ""}</dd></div>
+              <div><dt>Juros</dt><dd>{pct(s.jurosAno)}</dd></div>
+            </dl></>}
+          {s.falta > 0 && <p className="sim-nota">Com essa renda, o banco financia até {reais(preco - s.entradaMinima)}. A entrada fica em <b>{reais(s.entradaMinima)}</b>. Para chegar lá, some o FGTS ou a renda de mais alguém da família.</p>}
+          {s.linha === "sbpe" && renda < f4.rendaMin && <p className="sim-nota">A partir de {reais(f4.rendaMin)} de renda familiar, o Alta Vista entra no Minha Casa Minha Vida Faixa 4, com juros de {pct(f4.juros)}.</p>}
+          {s.linha === "mcmv" && <p className="sim-nota sim-ok"><Check size={16} /> O Alta Vista se enquadra na Faixa 4: renda até {reais(f4.rendaMax)} e imóvel até {reais(f4.teto)}.</p>}
+          <LeadForm momento="simulador" titulo="Quer a simulação oficial do banco?" texto="Deixe nome e WhatsApp: a construtora te ajuda a montar a simulação e a separar os documentos." />
+        </>}
+      </div>
+    </div></section>
+    <section className="section-pad sim-como"><div className="container narrow">
+      <SectionTitle eyebrow="COMO A CONTA É FEITA" title="Regras do financiamento, em poucas linhas." />
+      <ul className="sim-regras">
+        <li>Minha Casa Minha Vida Faixa 4: renda bruta familiar de {reais(f4.rendaMin)} a {reais(f4.rendaMax)}, imóvel até {reais(f4.teto)}, juros de {pct(f4.juros)} para quem tem FGTS.</li>
+        <li>Renda acima da Faixa 4: financiamento da Caixa a {pct(REGRAS.sbpe.juros)} + TR.</li>
+        <li>O banco financia até 80% do imóvel na tabela SAC, e a parcela, com seguros e tarifa, cabe em até 30% da renda bruta.</li>
+        <li>Prazo de até 35 anos, desde que a idade de quem tem mais idade mais o prazo não passe de 80 anos e 6 meses.</li>
+        <li>O FGTS pode entrar na entrada, para amortizar o saldo e para abater parcelas.</li>
+      </ul>
+      <p className="sim-legal">Simulação estimada, com regras consultadas em {REGRAS.atualizado}; não é proposta de crédito. Seguros calculados por aproximação (variam com a idade); TR fora da conta. Financiamento sujeito à aprovação de crédito pela instituição financeira. Fontes: {REGRAS.fontes.map((f, i) => <span key={f.url}>{i ? " · " : ""}<a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></span>)}.</p>
+    </div></section>
+  </Layout>;
+}
 
 function BlogPage() { useDocumentMeta("Blog | Residencial Alta Vista", "Conteúdos sobre morar em Marau/RS, comprar um apartamento pronto e o que observar antes de decidir. Blog do Residencial Alta Vista.", "/blog"); return <Layout><PageHero kind="blog" eyebrow="BLOG ALTA VISTA" title="Ideias para escolher melhor onde viver." copy="Conteúdo para entender o imóvel, a cidade e as decisões que acompanham um novo endereço." image={hero} /><section className="section-pad"><div className="container blog-list"><div className="blog-feature"><ArticleCard article={articles[0]} featured expanded /></div><div className="blog-side">{articles.slice(1).map(a => <ArticleCard article={a} key={a.slug} />)}</div></div></section></Layout>; }
 function ArticlePage({ slug }: { slug: string }) {
@@ -373,4 +436,4 @@ function GaPageViewTracker() {
   return null;
 }
 
-export default function App() { return <><GaPageViewTracker /><LeadDepoisDoWhatsApp /><Switch><Route path="/" component={Home} /><Route path="/residencial" component={InteriorPage} /><Route path="/apartamentos" component={ApartmentsPage} /><Route path="/disponibilidade" component={AvailabilityPage} /><Route path="/localizacao" component={LocationPage} /><Route path="/materiais" component={MaterialsPage} /><Route path="/blog" component={BlogPage} /><Route path="/blog/:slug">{params => <ArticlePage slug={params.slug} />}</Route><Route path="/contato" component={ContactPage} /><Route path="/privacidade" component={PrivacyPage} /><Route component={NotFound} /></Switch></>; }
+export default function App() { return <><GaPageViewTracker /><LeadDepoisDoWhatsApp /><Switch><Route path="/" component={Home} /><Route path="/residencial" component={InteriorPage} /><Route path="/apartamentos" component={ApartmentsPage} /><Route path="/disponibilidade" component={AvailabilityPage} /><Route path="/localizacao" component={LocationPage} /><Route path="/materiais" component={MaterialsPage} /><Route path="/blog" component={BlogPage} /><Route path="/blog/:slug">{params => <ArticlePage slug={params.slug} />}</Route><Route path="/contato" component={ContactPage} /><Route path="/simulador" component={SimuladorPage} /><Route path="/privacidade" component={PrivacyPage} /><Route component={NotFound} /></Switch></>; }

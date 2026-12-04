@@ -72,3 +72,46 @@
 .lead-fechar{position:absolute;top:10px;right:10px;z-index:1;width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink);cursor:pointer}
 @media (min-width:700px){.lead-fundo{align-items:center}}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:28px}.contact-band .lead-form{max-width:none}}
+/* simulador de parcela (/simulador) */
+.sim-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start}
+.sim-form{display:grid;gap:22px}
+.sim-andares{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sim-andares legend{font-size:13px;font-weight:700;margin-bottom:10px}
+.sim-andares label{position:relative;border:1px solid var(--line);background:var(--white);padding:16px 18px;cursor:pointer;display:grid;gap:2px;transition:border-color .2s var(--ease)}
+.sim-andares label.ativo{border-color:var(--champagne-deep);box-shadow:inset 0 0 0 1px var(--champagne-deep)}
+.sim-andares input{position:absolute;opacity:0;pointer-events:none}
+.sim-andares label:focus-within{outline:3px solid var(--champagne);outline-offset:2px}
+.sim-andares strong{font:600 26px/1 var(--serif)}
+.sim-andares span{color:var(--muted);font-size:13px}
+.sim-campo{display:grid;gap:7px;font-size:13px;font-weight:700}
+.sim-campo input{width:100%;border:1px solid var(--line);background:var(--white);padding:14px 15px;font:600 17px var(--sans);color:var(--ink)}
+.sim-campo input:focus{outline:3px solid var(--champagne);outline-offset:0;border-color:var(--champagne-deep)}
+.sim-campo small{font-weight:400;color:var(--muted);font-size:12px}
+.sim-moeda{position:relative;display:block}
+.sim-moeda i{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-weight:600}
+.sim-moeda input{padding-left:44px}
+.sim-resultado{background:var(--graphite);color:var(--white);padding:38px 36px;display:grid;gap:14px;position:sticky;top:104px}
+.sim-resultado .lead-form{margin-top:14px}
+.sim-vazio{display:grid;gap:8px;color:#c0c1ba}
+.sim-vazio svg{color:var(--champagne)}
+.sim-vazio strong{color:var(--white);font:600 30px/1.05 var(--serif)}
+.sim-vazio p{margin:0;font-size:14px}
+.sim-selo{justify-self:start;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;background:rgba(215,185,121,.16);color:var(--champagne)}
+.sim-rotulo{margin:6px 0 0;color:#c0c1ba;font-size:13px}
+.sim-parcela{font:600 clamp(48px,6vw,72px)/.95 var(--serif);color:var(--champagne);letter-spacing:-.02em}
+.sim-sub{margin:0;color:#c0c1ba;font-size:13px}
+.sim-destaque{font:600 28px/1.15 var(--serif);margin:0}
+.sim-lista{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);margin:10px 0 0}
+.sim-lista div{background:var(--graphite-2);padding:13px 15px}
+.sim-lista dt{font-size:11px;color:#a9aaa3;letter-spacing:.04em}
+.sim-lista dd{margin:2px 0 0;font-weight:700;font-size:15px}
+.sim-nota{margin:0;font-size:13px;color:#dcdcd5;border-left:2px solid var(--champagne);padding-left:12px}
+.sim-nota b{color:var(--champagne)}
+.sim-ok{display:flex;gap:8px;align-items:flex-start;border-left:0;padding-left:0}
+.sim-ok svg{color:var(--champagne);flex:none;margin-top:2px}
+.sim-como{background:var(--cream);padding-block:90px}
+.sim-regras{margin:34px 0 0;padding-left:20px;display:grid;gap:10px;font-size:15px}
+.sim-legal{margin-top:30px;font-size:11px;line-height:1.6;color:var(--muted)}
+.sim-legal a{text-decoration:underline}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr;gap:36px}.sim-resultado{position:static;padding:30px 22px}.sim-como{padding-block:64px}}
+@media(max-width:420px){.sim-andares{grid-template-columns:1fr 1fr;gap:8px}.sim-andares label{padding:13px}.sim-lista{grid-template-columns:1fr}}
