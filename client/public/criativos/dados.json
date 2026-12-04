@@ -151,9 +151,21 @@
       "feito": true
     },
     {
-      "data": null,
+      "data": "2026-12-03",
       "titulo": "Leitura de 7 dias",
-      "texto": "Em 03/12 comparamos os 4 anúncios, e o formulário com o site, para decidir o que fica e o que troca.",
+      "texto": "Em uma semana os 4 anúncios trouxeram 1 pessoa pelo formulário e 2 conversas no WhatsApp. É pouco para o que foi investido.",
+      "feito": true
+    },
+    {
+      "data": "2026-12-04",
+      "titulo": "Anúncios pausados para rever o caminho",
+      "texto": "Pausamos os 4 anúncios para repensar como chegar ao comprador antes de investir mais. O interessado do formulário já recebeu contato no WhatsApp.",
+      "feito": true
+    },
+    {
+      "data": null,
+      "titulo": "Novo plano",
+      "texto": "Definir o novo caminho dos anúncios e voltar ao ar.",
       "feito": false
     }
   ]
