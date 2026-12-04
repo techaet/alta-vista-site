@@ -378,7 +378,7 @@ function SimuladorPage() {
         <li>Prazo de até 35 anos, desde que a idade de quem tem mais idade mais o prazo não passe de 80 anos e 6 meses.</li>
         <li>O FGTS pode entrar na entrada, para amortizar o saldo e para abater parcelas.</li>
       </ul>
-      <p className="sim-legal">Simulação estimada, com regras consultadas em {REGRAS.atualizado}; não é proposta de crédito. Seguros calculados por aproximação (variam com a idade); TR fora da conta. Financiamento sujeito à aprovação de crédito pela instituição financeira. Fontes: {REGRAS.fontes.map((f, i) => <span key={f.url}>{i ? " · " : ""}<a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></span>)}.</p>
+      <p className="sim-legal">Simulação estimada, com regras consultadas em {REGRAS.atualizado}; não é proposta de crédito. Juros da Faixa 4 considerados para quem tem 3 anos de FGTS. Seguros calculados por aproximação (variam com a idade); TR fora da conta. Financiamento sujeito à aprovação de crédito pela instituição financeira. Fontes: {REGRAS.fontes.map((f, i) => <span key={f.url}>{i ? " · " : ""}<a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></span>)}.</p>
     </div></section>
   </Layout>;
 }
