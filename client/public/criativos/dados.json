@@ -163,9 +163,21 @@
       "feito": true
     },
     {
+      "data": "2026-12-04",
+      "titulo": "Simulador de parcela e guias no site",
+      "texto": "O site ganhou um simulador do Minha Casa Minha Vida e três guias: financiamento com FGTS, planta comentada e mudança. São o presente que o anúncio oferece em troca do contato.",
+      "feito": true
+    },
+    {
+      "data": "2026-12-04",
+      "titulo": "Novo plano montado",
+      "texto": "Uma campanha só, com R$ 40 por dia e três vídeos novos. Quem toca no anúncio deixa nome, e-mail e WhatsApp e recebe o simulador na hora e no WhatsApp.",
+      "feito": true
+    },
+    {
       "data": null,
-      "titulo": "Novo plano",
-      "texto": "Definir o novo caminho dos anúncios e voltar ao ar.",
+      "titulo": "Anúncios de volta ao ar",
+      "texto": "Os três vídeos novos entram no ar com o sinal verde da construtora.",
       "feito": false
     }
   ]
