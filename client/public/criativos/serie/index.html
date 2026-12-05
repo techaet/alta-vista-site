@@ -12,17 +12,30 @@
   --bg:#f7f5f0; --sup:#ffffff; --fg:#2b2c2a; --mut:#6a685f; --acc:#94702e; --acc2:#d7b979; --sobre-acc:#ffffff;
   --lin:#e2dccd; --azul:#1d5fa6; --verm:#b3262b; --ok:#2f7a4f;
   --tela:#f7f5f0; --tela-fg:#2b2c2a; --tela-acc:#94702e; --tela-acc2:#d7b979; --tela-branco:#ffffff;
+  --vidro:rgba(255,255,255,.42); --vidro-borda:rgba(255,255,255,.75); --vidro-brilho:rgba(255,255,255,.8); --vidro-sombra:rgba(60,48,24,.10);
+  --mancha1:rgba(215,185,121,.40); --mancha2:rgba(148,112,46,.20); --mancha3:rgba(29,95,166,.10);
   --titulo:"Fraunces", Georgia, "Times New Roman", serif;
   --texto:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#1b1c1a; --sup:#252623; --fg:#efece4; --mut:#aaa69b; --acc:#d7b979; --acc2:#94702e; --sobre-acc:#1b1c1a;
-  --lin:#3a3b36; --azul:#6fa8e6; --verm:#ef7d80; --ok:#7fc79c; color-scheme:dark } }
+  --lin:#3a3b36; --azul:#6fa8e6; --verm:#ef7d80; --ok:#7fc79c; color-scheme:dark;
+  --vidro:rgba(255,255,255,.06); --vidro-borda:rgba(255,255,255,.14); --vidro-brilho:rgba(255,255,255,.12); --vidro-sombra:rgba(0,0,0,.35);
+  --mancha1:rgba(215,185,121,.16); --mancha2:rgba(148,112,46,.14); --mancha3:rgba(111,168,230,.07) } }
 :root[data-theme="dark"]{
   --bg:#1b1c1a; --sup:#252623; --fg:#efece4; --mut:#aaa69b; --acc:#d7b979; --acc2:#94702e; --sobre-acc:#1b1c1a;
-  --lin:#3a3b36; --azul:#6fa8e6; --verm:#ef7d80; --ok:#7fc79c; color-scheme:dark }
+  --lin:#3a3b36; --azul:#6fa8e6; --verm:#ef7d80; --ok:#7fc79c; color-scheme:dark;
+  --vidro:rgba(255,255,255,.06); --vidro-borda:rgba(255,255,255,.14); --vidro-brilho:rgba(255,255,255,.12); --vidro-sombra:rgba(0,0,0,.35);
+  --mancha1:rgba(215,185,121,.16); --mancha2:rgba(148,112,46,.14); --mancha3:rgba(111,168,230,.07) }
 
-body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--texto)}
+body{color:var(--fg);font:400 16px/1.6 var(--texto);background-color:var(--bg);background-attachment:fixed;
+  background-image:radial-gradient(38rem 30rem at 8% 6%,var(--mancha1),transparent 70%),
+    radial-gradient(34rem 28rem at 96% 38%,var(--mancha2),transparent 70%),
+    radial-gradient(40rem 32rem at 20% 92%,var(--mancha3),transparent 70%)}
+/* vidro translúcido nas caixas */
+.fatos div,.fam,.pac label,.total,.ctrl button,.blocos li[aria-current="true"],.chip{background:var(--vidro);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid var(--vidro-borda);box-shadow:inset 0 1px 0 var(--vidro-brilho),0 10px 30px var(--vidro-sombra)}
 .w{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 section{padding-block:44px;border-top:1px solid var(--lin)}
 h1,h2,h3{text-wrap:balance;margin:0}
@@ -42,8 +55,8 @@ a{color:var(--acc)}
   color:var(--mut);border:1px solid var(--lin);border-radius:99px;padding:6px 10px;vertical-align:middle;margin-left:10px}
 .capa .linha{font:600 clamp(1.1rem,2.4vw,1.45rem)/1.35 var(--texto);margin-top:18px;max-width:30ch}
 .capa .linha b{color:var(--acc)}
-.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--lin);border:1px solid var(--lin);margin-top:34px}
-.fatos div{background:var(--bg);padding:18px 16px}
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+.fatos div{border-radius:14px;padding:18px 16px}
 .fatos b{display:block;font:800 clamp(1.5rem,3.6vw,2.2rem)/1 var(--texto);font-variant-numeric:tabular-nums}
 .fatos span{display:block;font-size:.86rem;color:var(--mut);margin-top:6px}
 
@@ -98,12 +111,11 @@ sup a{text-decoration:none;font-weight:700}
   border-radius:10px;padding:8px 10px;font:800 .7rem/1.25 var(--texto);text-align:center}
 .foto .etq:empty,.foto .ped:empty{display:none}
 .ctrl{display:flex;gap:8px;margin-top:12px;max-width:300px}
-.ctrl button{flex:1;font:700 .85rem/1 var(--texto);padding:10px 8px;border-radius:10px;border:1px solid var(--lin);
-  background:var(--sup);color:var(--fg);cursor:pointer}
+.ctrl button{flex:1;font:700 .85rem/1 var(--texto);padding:10px 8px;border-radius:12px;color:var(--fg);cursor:pointer}
 .ctrl button:hover{border-color:var(--acc)}
 .blocos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .blocos li{display:grid;grid-template-columns:5.2rem 1fr;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid transparent}
-.blocos li[aria-current="true"]{background:var(--sup);border-color:var(--acc)}
+.blocos li[aria-current="true"]{border-color:var(--acc)}
 .blocos .t{font:700 .82rem/1.5 var(--texto);color:var(--acc);font-variant-numeric:tabular-nums}
 .blocos b{display:block;font-weight:800}
 .blocos span{font-size:.92rem;color:var(--mut)}
@@ -111,7 +123,7 @@ sup a{text-decoration:none;font-weight:700}
 
 /* famílias */
 .fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.fam{background:var(--sup);border:1px solid var(--lin);border-radius:12px;min-width:0}
+.fam{border-radius:16px;min-width:0}
 .fam[open]{grid-column:1/-1}
 .fam summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}
 .fam summary::-webkit-details-marker{display:none}
@@ -121,7 +133,7 @@ sup a{text-decoration:none;font-weight:700}
 .fam .quem{font-size:.86rem;color:var(--mut)}
 .fam .res{font-size:.95rem;margin-top:4px}
 .fam .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font:600 .76rem/1 var(--texto);border:1px solid var(--lin);border-radius:99px;padding:6px 10px;color:var(--mut)}
+.chip{font:600 .76rem/1 var(--texto);border-radius:99px;padding:6px 10px;color:var(--mut)}
 .fam .abrir{grid-column:1/-1;font:700 .82rem/1 var(--texto);color:var(--acc);margin-top:10px}
 .fam[open] .abrir{display:none}
 .tabela{overflow-x:auto;padding:0 18px 16px}
@@ -141,10 +153,10 @@ td.v{color:var(--mut);min-width:11rem}
 
 /* custos */
 .conta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;margin-top:22px;align-items:start}
-.pac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pac label{display:block;cursor:pointer;border:1px solid var(--lin);border-radius:12px;padding:12px;background:var(--sup);min-width:0}
+.pac{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pac label{display:block;cursor:pointer;border-radius:14px;padding:12px;min-width:0}
 .pac input{position:absolute;opacity:0}
-.pac label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pac label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc),0 10px 30px var(--vidro-sombra)}
 .pac label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .pac b{display:block;font:800 .98rem/1.2 var(--texto)}
 .pac span{display:block;font-size:.8rem;color:var(--mut);margin-top:4px}
@@ -157,7 +169,7 @@ td.v{color:var(--mut);min-width:11rem}
 .linhas{margin-top:20px}
 .linhas td:last-child,.linhas th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .linhas tr.off td{opacity:.4}
-.total{background:var(--sup);border:1px solid var(--acc);border-radius:14px;padding:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.total{border-radius:18px;padding:22px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
 .total .rot{font:700 .74rem/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .total .val{font:800 clamp(2.4rem,6vw,3.2rem)/1 var(--texto);font-variant-numeric:tabular-nums;margin:8px 0 4px}
 .total dl{margin:16px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:.92rem}
@@ -354,7 +366,6 @@ footer{padding-block:28px 48px;border-top:1px solid var(--lin);font-size:.86rem;
   <div class="conta">
     <div>
       <div class="pac" role="radiogroup" aria-label="Pacote">
-        <label><input type="radio" name="pac" id="pac-e" value="e"><b>Essencial</b><span>A série inteira, só orgânico</span></label>
         <label><input type="radio" name="pac" id="pac-r" value="r" checked><b>Recomendado</b><span>Com teasers impulsionados e especial de Natal</span></label>
         <label><input type="radio" name="pac" id="pac-a" value="a"><b>Ambicioso</b><span>Mais mídia e mais cenas com movimento</span></label>
       </div>
@@ -467,7 +478,7 @@ footer{padding-block:28px 48px;border-top:1px solid var(--lin);font-size:.86rem;
   var FX = 5.708, DIAS = 35, APTO = 410000, CLAUDE = 1373;  // Claude Code em reais, fixo (Leonardo, 05/12: recomendado em R$ 2.500)
   var USD = { clipes: 115*0.35, imagens: 1400*0.0115, pesq: 0.60, natal: (12*0.35 + 20*0.0115)*1.3, mov: 90*0.35*1.3 };
   USD.reserva = USD.clipes*0.3;
-  var PAC = { e:{midia:0,natal:false,mov:false}, r:{midia:20,natal:true,mov:false}, a:{midia:50,natal:true,mov:true} };
+  var PAC = { r:{midia:20,natal:true,mov:false}, a:{midia:50,natal:true,mov:true} };
   var $ = function(id){ return document.getElementById(id); };
   var rs = function(v, casas){ return 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:casas||0, maximumFractionDigits:casas||0}); };
   function conta(){
@@ -484,10 +495,10 @@ footer{padding-block:28px 48px;border-top:1px solid var(--lin);font-size:.86rem;
     $('t-ferr').textContent = rs(ferr); $('t-midia').textContent = rs(midia);
     $('t-pct').textContent = (total/APTO*100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '%';
     // marca o pacote que bate com os ajustes; nenhum, se for uma combinação própria
-    ['e','r','a'].forEach(function(k){ var p = PAC[k];
+    ['r','a'].forEach(function(k){ var p = PAC[k];
       $('pac-'+k).checked = p.midia===midiaDia && p.natal===natal && p.mov===mov; });
   }
-  ['e','r','a'].forEach(function(k){ $('pac-'+k).addEventListener('change', function(){
+  ['r','a'].forEach(function(k){ $('pac-'+k).addEventListener('change', function(){
     var p = PAC[k]; $('midia').value = p.midia; $('op-natal').checked = p.natal; $('op-mov').checked = p.mov; conta(); }); });
   ['midia','op-natal','op-mov'].forEach(function(id){ $(id).addEventListener('input', conta); });
   conta();
