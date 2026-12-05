@@ -179,6 +179,12 @@ td.v{color:var(--mut);min-width:11rem}
 .lista{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .lista li{padding-left:26px;position:relative}
 .lista li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:2px;background:var(--acc)}
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.comp .caixa{border-radius:16px;padding:16px 16px 18px;background:var(--vidro);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid var(--vidro-borda);box-shadow:inset 0 1px 0 var(--vidro-brilho),0 10px 30px var(--vidro-sombra)}
+.comp .pc{font:800 .72rem/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
+.comp .lista{gap:8px;font-size:.92rem}
+.lista.nao li::before{content:"–";background:none;top:0;color:var(--verm);font-weight:800;width:auto;height:auto}
 .lista.sim li::before{content:"✓";background:none;top:0;color:var(--ok);font-weight:800;width:auto;height:auto}
 ol.fontes{margin:16px 0 0;padding-left:20px;font-size:.86rem;color:var(--mut);display:grid;gap:6px}
 ol.fontes a{word-break:break-word}
@@ -187,7 +193,7 @@ footer{padding-block:28px 48px;border-top:1px solid var(--lin);font-size:.86rem;
 @media (max-width:760px){
   .fatos{grid-template-columns:repeat(2,1fr)} .provas,.fams,.duas,.conta,.ep{grid-template-columns:1fr}
   .cal{grid-template-columns:1fr;gap:18px} .cal li{border-top:0;border-left:3px solid var(--acc2);padding:0 0 0 18px}
-  .cal li::before{top:4px;left:-8px} .pac{grid-template-columns:1fr} .total{position:static}
+  .cal li::before{top:4px;left:-8px} .pac,.comp{grid-template-columns:1fr} .total{position:static}
   .cel{margin-inline:auto} .ctrl{margin-inline:auto}
 }
 @media (prefers-reduced-motion:no-preference){ .blocos li{transition:background .25s,border-color .25s} }
@@ -366,8 +372,40 @@ footer{padding-block:28px 48px;border-top:1px solid var(--lin);font-size:.86rem;
   <div class="conta">
     <div>
       <div class="pac" role="radiogroup" aria-label="Pacote">
-        <label><input type="radio" name="pac" id="pac-r" value="r" checked><b>Recomendado</b><span>Com teasers impulsionados e especial de Natal</span></label>
-        <label><input type="radio" name="pac" id="pac-a" value="a"><b>Ambicioso</b><span>Mais mídia e mais cenas com movimento</span></label>
+        <label><input type="radio" name="pac" id="pac-r" value="r" checked><b>Recomendado · R$ 2.500</b><span>Com teasers impulsionados e especial de Natal</span></label>
+        <label><input type="radio" name="pac" id="pac-a" value="a"><b>Ambicioso · R$ 3.784</b><span>Mais mídia e mais cenas com movimento</span></label>
+      </div>
+      <div class="comp">
+        <div class="caixa">
+          <h3>Recomendado · R$ 2.500</h3>
+          <p class="pc">Prós</p>
+          <ul class="lista sim">
+            <li>Menor investimento: R$ 25 por episódio, mídia incluída.</li>
+            <li>Impulsiona o trailer, os teasers e os episódios que mais renderem, com R$ 20 por dia.</li>
+            <li>Inclui o especial de Natal com as dez famílias.</li>
+            <li>Bom para testar a série: se ela pegar, dá para aumentar a verba no caminho.</li>
+          </ul>
+          <p class="pc">Contras</p>
+          <ul class="lista nao">
+            <li>Menos gente alcançada por anúncio: o crescimento depende mais de compartilhamento.</li>
+            <li>Cada episódio tem uma cena com movimento, inclusive na ceia, na visita e na festa.</li>
+          </ul>
+        </div>
+        <div class="caixa">
+          <h3>Ambicioso · R$ 3.784</h3>
+          <p class="pc">Prós</p>
+          <ul class="lista sim">
+            <li>Verba de impulsionamento 2,5 vezes maior (R$ 50 por dia): mais gente de Marau e região vendo cada capítulo.</li>
+            <li>Ceia, visita e festa (30 episódios) com 4 cenas animadas em vez de 1: os momentos-chave ficam mais cinematográficos.</li>
+            <li>Inclui o especial de Natal com as dez famílias.</li>
+          </ul>
+          <p class="pc">Contras</p>
+          <ul class="lista nao">
+            <li>R$ 1.284 a mais que o recomendado.</li>
+            <li>Mais cenas geradas pedem mais revisão e podem precisar ser refeitas.</li>
+            <li>Se a série demorar a pegar, a verba extra rende menos nas primeiras semanas.</li>
+          </ul>
+        </div>
       </div>
       <div class="ops">
         <div class="midia">
