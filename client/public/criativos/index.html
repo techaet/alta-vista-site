@@ -168,7 +168,7 @@ footer strong { color: var(--fg); }
   </header>
 
   <nav class="abas" aria-label="Seções">
-    <a href="#painel">Painel</a><a href="#anuncios">Anúncios</a><a href="#pecas">As 8 peças</a><a href="#caminho">Como chegamos aqui</a>
+    <a href="#painel">Painel</a><a href="#anuncios">Anúncios no ar</a><a href="#pecas">As 8 peças</a><a href="#caminho">Como chegamos aqui</a>
   </nav>
 
   <!-- PAINEL -->
@@ -214,9 +214,9 @@ footer strong { color: var(--fg); }
   <!-- ANÚNCIOS NO AR -->
   <section id="anuncios">
     <div class="secao-top">
-      <span class="rotulo">Anúncios</span>
-      <h2>Os 4 anúncios (pausados desde 04/12)</h2>
-      <p class="nota">É assim que eles aparecem no celular. Desde 26/11 cada anúncio tem a sua própria verba, de R$&nbsp;10 por dia, para a comparação entre eles ser justa. Dois abrem o formulário e dois levam ao site.</p>
+      <span class="rotulo">Anúncios no ar</span>
+      <h2>Os 3 anúncios no ar</h2>
+      <p class="nota">É assim que eles aparecem no celular. Desde 04/12 é uma campanha só, com R$&nbsp;40 por dia. Os três abrem um formulário curto (nome, e-mail e WhatsApp), e quem preenche recebe o simulador de parcela na hora e no WhatsApp.</p>
     </div>
 
     <div class="cartao">
@@ -282,18 +282,15 @@ footer strong { color: var(--fg); }
 
 <script>
 const ANUNCIOS = [
-  { id: "p1", nome: "Restam 4", midia: "ad-p1", video: true, thumb: "media/ad-p1.webp",
-    titulo: "Restam 4: R$ 100 mil abaixo da tabela",
-    texto: "Restam 4 apartamentos prontos no Alta Vista, em Marau: 5º andar de R$ 510 mil por R$ 410 mil. Suíte, sacada com churrasqueira, elevador e 2 vagas. Toca no botão, agenda a visita e fale direto com a construtora." },
-  { id: "p3", nome: "R$ 82 mil de entrada", midia: "p3-card1", video: false, thumb: "media/p3-card1.webp",
-    titulo: "R$ 82 mil de entrada",
-    texto: "O que R$ 82 mil de entrada compram em Marau? Um apartamento pronto no Alta Vista, de R$ 510 mil por R$ 410 mil: suíte, 2 banheiros, sacada com churrasqueira e 2 vagas. Restam 4. Toca em Saiba mais e veja os 4 apartamentos.", botao: "Saiba mais" },
-  { id: "p6", nome: "Pronto para morar", midia: "ad-p6", video: true, thumb: "media/ad-p6.webp",
-    titulo: "Pronto para morar: R$ 410 mil no 5º",
-    texto: "O Alta Vista já está pronto: tu visita e vê o apartamento de verdade. 5º andar de R$ 510 mil por R$ 410 mil. Escolhe o andar, assina e é só trazer a mudança. Restam 4. Toca no botão e agenda a visita. Interiores: projeto da arquiteta Anaise Breda." },
-  { id: "j1", nome: "Juros da Caixa", midia: "ad-j1", video: true, thumb: "media/ad-j1.webp", botao: "Saiba mais",
-    titulo: "Juros subiram. Na Caixa, ainda não.",
-    texto: "Os juros da casa própria subiram nos bancos privados. Na Caixa, ainda não: ela estuda subir, sem data. Quem fecha antes do reajuste contrata com a taxa de hoje.<br><br>No Alta Vista, em Marau, o apartamento está pronto: 5º andar de R$ 510 mil por R$ 410 mil. Suíte, sacada com churrasqueira, elevador e 2 vagas. Aceita financiamento pela Caixa e pelo Minha Casa Minha Vida.<br><br>Toca em Saiba mais, veja os 4 apartamentos e fale direto com a construtora.<br><br>Fontes: Abecip (30/10/2026), Banco Central (04/11/2026), Exame (13/11/2026). Financiamento sujeito à aprovação de crédito." },
+  { id: "s1", nome: "Sair do aluguel", midia: "ad-s1", video: true, thumb: "media/ad-s1.webp",
+    titulo: "Simule sua parcela no Alta Vista",
+    texto: "Sair do aluguel começa com uma conta: quanto de renda a família precisa. Simule em 1 minuto no Alta Vista.<br><br>Apartamento pronto em Marau: 2 dormitórios com suíte, sacada com churrasqueira, elevador e 2 vagas de garagem. 80% do prédio já vendido.<br><br>Toque em Saiba mais e receba o simulador.", botao: "Saiba mais" },
+  { id: "s2", nome: "Minha Casa Minha Vida", midia: "ad-s2", video: true, thumb: "media/ad-s2.webp",
+    titulo: "Simule o Minha Casa Minha Vida no Alta Vista",
+    texto: "80% de quem comprou no Alta Vista financiou pelo Minha Casa Minha Vida. Veja em 1 minuto a sua faixa, a entrada e a parcela.<br><br>O Alta Vista entra na Faixa 4: renda familiar de R$ 9,6 mil a R$ 13 mil, juros de 10,5% ao ano para quem tem FGTS e até 35 anos para pagar.<br><br>Toque em Saiba mais e receba o simulador.", botao: "Saiba mais" },
+  { id: "s3", nome: "Pronto reduz o risco", midia: "ad-s3", video: true, thumb: "media/ad-s3.webp",
+    titulo: "Apartamento pronto: simule a parcela",
+    texto: "Pronto, documentado e com moradores: você vê o apartamento antes de assinar e já sabe o preço. Simule sua parcela em 1 minuto.<br><br>Restam 4 no Alta Vista, a partir de R$ 410 mil. 2 dormitórios com suíte, sacada com churrasqueira, elevador e 2 vagas.<br><br>Toque em Saiba mais e receba o simulador.", botao: "Saiba mais" },
 ];
 
 const PECAS = [

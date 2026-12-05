@@ -175,9 +175,15 @@
       "feito": true
     },
     {
-      "data": null,
+      "data": "2026-12-04",
       "titulo": "Anúncios de volta ao ar",
-      "texto": "Os três vídeos novos entram no ar com o sinal verde da construtora.",
+      "texto": "Os três vídeos novos entraram no ar em 04/12, numa campanha só, com R$ 40 por dia, em Marau e região, no Facebook e no Instagram.",
+      "feito": true
+    },
+    {
+      "data": null,
+      "titulo": "Primeira leitura",
+      "texto": "Com 3 e 7 dias no ar, vemos quantas pessoas pediram o simulador, quantas conversaram no WhatsApp e quantas marcaram visita.",
       "feito": false
     }
   ]
