@@ -181,10 +181,10 @@
       "feito": true
     },
     {
-      "data": null,
+      "data": "2026-12-07",
       "titulo": "Primeira leitura",
-      "texto": "Com 3 e 7 dias no ar, vemos quantas pessoas pediram o simulador, quantas conversaram no WhatsApp e quantas marcaram visita.",
-      "feito": false
+      "texto": "Em 3 dias, 14 pessoas pediram o simulador, a R$ 8,24 cada (R$ 115 gastos); a leitura de 7 dias, em 11/12, mostra quantas conversaram no WhatsApp.",
+      "feito": true
     }
   ]
 }
