@@ -483,6 +483,12 @@ function abrirPeloHash() {
   abrir(alvo, document.querySelector(`.fig[data-i="${alvo}"]`));
   return true;
 }
+/* ig.json: link do reel de cada episódio já publicado, gravado pela fila na VPS (não vem do repo) */
+fetch("/novelas/ig.json?c=" + Date.now()).then(r => r.ok ? r.json() : {}).then(links => {
+  PRONTOS.forEach(p => { const k = (p.video || "").split(".mp4")[0]; if (links[k]) p.ig = links[k]; });
+  const a = tv.open && PRONTOS[atual].ig && $("#tvDividir .ig-mini");
+  if (a) { a.href = PRONTOS[atual].ig; a.setAttribute("aria-label", "Ver este episódio no Instagram"); }
+}).catch(() => {});
 if (!abrirPeloHash() && history.state && history.state.tv) history.replaceState(null, "");
 addEventListener("hashchange", abrirPeloHash);
 </script>
