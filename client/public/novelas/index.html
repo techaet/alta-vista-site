@@ -97,6 +97,14 @@ h1 span{display:block;color:var(--ouro);font-weight:500}
 .nativo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:999px;cursor:pointer;
   padding:5px 18px;background:rgba(43,44,42,.07);color:var(--grafite);font-size:15px;font-weight:800;transition:transform .5s var(--ease)}
 .dividir{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* portas para o Instagram (07/12/2026) */
+.ig{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:8px;border-radius:999px;text-decoration:none;
+  padding:5px 20px;background:linear-gradient(90deg,#f58529,#dd2a7b 45%,#8134af);color:#fff;font-size:16px;font-weight:800;transition:transform .5s var(--ease)}
+.ig:active,.ig-mini:active{transform:scale(.97)}
+.ig svg,.ig-mini svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ig-mini{flex:0 0 54px;width:54px;min-height:54px;display:grid;place-items:center;border-radius:999px;color:#fff;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af)}
+.ig-nota{margin:18px 0 0;text-align:center;font-size:15px;color:var(--grafite);opacity:.8}
+footer a{color:inherit}
 .dividir .zap{flex:1 1 230px;white-space:nowrap}
 .dividir .nativo{flex:1 1 auto}
 
@@ -237,6 +245,7 @@ footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));
       <div class="txt"><small id="placarTxt">figurinhas coladas</small><div class="barra"><i></i></div></div>
     </div></div>
     <div class="dividir" data-album></div>
+    <a class="ig" data-ig="topo" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Seguir no Instagram</a>
   </header>
 
   <section class="especial" id="especial" aria-labelledby="esp-t"></section>
@@ -251,6 +260,8 @@ footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));
   <section class="fim" aria-labelledby="fim-t">
     <h2 id="fim-t">Mande o álbum para alguém</h2>
     <div class="dividir" data-album></div>
+    <p class="ig-nota">Capítulo novo sai primeiro no Instagram. Siga para não perder.</p>
+    <a class="ig" data-ig="fim" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Seguir @altavista_fz</a>
   </section>
 
   <aside class="venda" aria-label="Sobre o Residencial Alta Vista"><div class="casca"><div class="miolo">
@@ -261,7 +272,7 @@ footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));
     </div>
   </div></div></aside>
 </main>
-<footer>Residencial Alta Vista, Marau/RS · Personagens de ficção</footer>
+<footer>Residencial Alta Vista, Marau/RS · Personagens de ficção · <a data-ig="rodape" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener">Instagram @altavista_fz</a></footer>
 
 <dialog id="tv" aria-labelledby="tvTitulo">
   <div class="tela">
@@ -341,6 +352,11 @@ const TORTO = [-1.6, 1.2, -0.7, 1.8, -1.2, 0.8, -1.9, 0.5, 1.4, -0.9, 1.1];
 const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
 const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
 const ZAP_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17l10-10M9 7h8v8"/></svg>';
+const IG_PERFIL = "https://www.instagram.com/altavista_fz/";
+const IG_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>';
+/* clique em qualquer porta do Instagram vira evento (topo, janela, fim, rodapé) */
+document.addEventListener("click", e => { const a = e.target.closest("[data-ig]"); if (!a) return;
+  ga("event", "ir_instagram", {local: a.dataset.ig}); fb("trackCustom", "IrInstagram", {local: a.dataset.ig}); });
 const SHARE_ICO = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>';
 
 /* medição (gtag e pixel podem faltar se um bloqueador barrar) */
@@ -373,7 +389,7 @@ document.querySelectorAll("[data-album]").forEach(box => {
 /* lista plana do que está pronto, na ordem do álbum (para anterior/próximo e link direto) */
 const PRONTOS = [];
 function figurinha(item, p, tag, r) {
-  const i = PRONTOS.push({...p, video: item.video, capa: item.capa}) - 1;
+  const i = PRONTOS.push({...p, video: item.video, capa: item.capa, ig: item.ig}) - 1;
   return `<button class="fig" type="button" data-i="${i}" style="--r:${r}deg"
     aria-label="${esc(p.titulo)}, ${esc(p.ep)}. Tocar para assistir">
     <img src="${esc(M + item.capa)}" alt="" loading="lazy" decoding="async" width="720" height="1280">
@@ -426,7 +442,7 @@ function carregar(i) {
   $("#prox").disabled = i === PRONTOS.length - 1;
   history.replaceState({tv: 1}, "", "#" + p.id);
   const d = botoesDividir(p.frase, ALBUM.site + "#" + p.id, p.id, p.titulo, p.ep);
-  $("#tvDividir").innerHTML = d.html; d.ligar($("#tvDividir"));
+  $("#tvDividir").innerHTML = d.html + `<a class="ig-mini" data-ig="janela" href="${p.ig || IG_PERFIL}" target="_blank" rel="noopener" aria-label="${p.ig ? "Ver este episódio no Instagram" : "Seguir @altavista_fz no Instagram"}">${IG_ICO}</a>`; d.ligar($("#tvDividir"));
   assistir.hidden = true;
   video.poster = M + p.capa;
   video.src = M + p.video;
