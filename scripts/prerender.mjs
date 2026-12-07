@@ -106,6 +106,7 @@ const urls = [
   ...staticRoutes.map(r => `<url><loc>${site}${r}</loc></url>`),
   ...artigos.map(a => `<url><loc>${site}/blog/${a.slug}</loc><lastmod>${modified(a)}</lastmod></url>`),
   ...guias.map(g => `<url><loc>${site}/guias/${g}/</loc></url>`),
+  `<url><loc>${site}/novelas/</loc></url>`, // álbum das novelas (página estática em client/public/novelas/)
 ];
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls.join("\n  ")}\n</urlset>\n`);
 

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js), igual ao resto do site -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DDYVYZG0WT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DDYVYZG0WT');
+</script>
+<!-- Meta Pixel "Alta Vista Pixel" -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '989168169377888');
+  fbq('track', 'PageView');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<title>Novelas de Marau · Assista às 5 novelas de humor | Residencial Alta Vista</title>
+<meta name="description" content="Cinco novelas de humor feitas em Marau/RS: a nona, a sogra, a Carla, a tal da Alta e a filha do gremista. Assista aos episódios e mande para os amigos.">
+<link rel="canonical" href="https://www.altavistamarau.com.br/novelas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Residencial Alta Vista">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Novelas de Marau · 5 novelas de humor para assistir">
+<meta property="og:description" content="A nona, a sogra, a Carla, a tal da Alta e a filha do gremista. Qual babado é o teu?">
+<meta property="og:image" content="https://www.altavistamarau.com.br/novelas/og-novelas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.altavistamarau.com.br/novelas/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,700&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* Desenho: álbum de papel creme (luxo editorial), cada novela é uma página com moldura dupla;
+   figurinhas são fotos com borda branca, levemente tortas, o teaser ocupa 2x2 como figurinha grande. */
+:root{
+  --creme:#f7f5f0; --papel:#fcfbf7; --grafite:#2b2c2a; --mudo:#5e5b52;
+  --ouro:#94702e; --ouro-txt:#765821; --champ:#d7b979; --zap:#1f7a4a;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --serif:"Fraunces", Georgia, serif; --sans:"Manrope", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--grafite);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(30rem 22rem at 100% 0%,rgba(215,185,121,.28),transparent 70%),
+                   radial-gradient(26rem 24rem at 0% 38%,rgba(215,185,121,.16),transparent 70%)}
+/* grão de papel, fixo e sem clique */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer{position:relative;max-width:500px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+button{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* topo */
+.topo{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:28px}
+.voltar{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;color:var(--mudo);text-decoration:none;margin-bottom:14px}
+.voltar:hover{color:var(--grafite)}
+.selo{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;background:rgba(148,112,46,.09);
+  box-shadow:inset 0 0 0 1px rgba(148,112,46,.18);font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro-txt)}
+.selo i{width:6px;height:6px;border-radius:50%;background:var(--ouro)}
+h1{font:italic 700 clamp(50px,15vw,76px)/.92 var(--serif);letter-spacing:-.03em;margin:22px 0 18px}
+h1 span{display:block;color:var(--ouro);font-weight:500}
+.lead{font-size:18px;color:var(--mudo);margin:0 0 26px;max-width:30ch}
+
+/* moldura dupla (casca + miolo) */
+.casca{border-radius:30px;padding:6px;background:rgba(43,44,42,.035);box-shadow:inset 0 0 0 1px rgba(43,44,42,.06)}
+.miolo{border-radius:24px;background:var(--papel);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 24px 48px -28px rgba(92,70,26,.28)}
+
+.placar .miolo{padding:18px 20px;display:flex;align-items:center;gap:16px}
+.placar b{font:italic 700 44px/1 var(--serif);color:var(--grafite)}
+.placar small{display:block;font-size:15px;color:var(--mudo);font-weight:600}
+.barra{flex:1;height:8px;border-radius:99px;background:rgba(148,112,46,.13);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--champ),var(--ouro));
+  transform-origin:left;transform:scaleX(var(--p,0));animation:enche 1.4s var(--ease) .3s backwards}
+@keyframes enche{from{transform:scaleX(0)}}
+.placar .txt{flex:1}
+
+/* botões de compartilhar (pílula com bolinha do ícone dentro) */
+.zap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
+  padding:5px 6px 5px 20px;background:var(--zap);color:#fff;font-size:16px;font-weight:800;transition:transform .5s var(--ease)}
+.zap .bola{background:rgba(255,255,255,.16)}
+.zap:active,.nativo:active{transform:scale(.97)}
+.zap:hover .bola{transform:translate(2px,-1px) scale(1.06)}
+.nativo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:999px;cursor:pointer;
+  padding:5px 18px;background:rgba(43,44,42,.07);color:var(--grafite);font-size:15px;font-weight:800;transition:transform .5s var(--ease)}
+.dividir{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dividir .zap{flex:1 1 230px;white-space:nowrap}
+.dividir .nativo{flex:1 1 auto}
+
+/* figurinha especial */
+.especial{padding:56px 0 24px;text-align:center}
+.especial h2,.pagina h2{font:italic 700 34px/1.02 var(--serif);letter-spacing:-.02em;margin:12px 0 8px}
+.especial p{margin:0 auto 26px;color:var(--mudo);font-size:17px;max-width:28ch}
+.especial .fig{width:62%;margin:0 auto;padding:7px;
+  background:conic-gradient(from 210deg,#f3e3b8,#c9a45c,#fff6dc,#b8913f,#f3e3b8)}
+.especial .fig .tag{background:var(--grafite);color:var(--creme)}
+
+/* índice */
+.indice{padding:40px 0 8px}
+.indice h3{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-txt);margin:0 0 14px}
+.indice ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.indice a{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-height:56px;padding:8px 8px 8px 18px;border-radius:999px;
+  background:var(--papel);box-shadow:inset 0 0 0 1px rgba(43,44,42,.07),0 10px 24px -18px rgba(92,70,26,.4);
+  transition:transform .5s var(--ease)}
+.indice a:active{transform:scale(.98)}
+.indice .n{font:italic 700 20px/1 var(--serif);color:var(--ouro);width:20px}
+.indice .t{flex:1;font-weight:700;font-size:16px}
+.bola{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(148,112,46,.1);
+  transition:transform .5s var(--ease)}
+.indice a:hover .bola{transform:translateY(2px) scale(1.06)}
+.bola svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* páginas das novelas */
+.pagina{padding-top:72px;scroll-margin-top:12px}
+.pagina .miolo{padding:26px 16px 22px}
+.cab{padding:0 6px 22px}
+.cab .resumo{margin:6px 0 14px;font-size:16px;color:var(--mudo)}
+.cab .meta{display:flex;flex-wrap:wrap;gap:8px}
+.cab .meta span{font-size:15px;font-weight:700;border-radius:999px;padding:6px 12px;background:rgba(148,112,46,.09);color:var(--ouro-txt)}
+
+.grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;grid-auto-flow:row dense}
+.grade li{display:flex;min-width:0}
+.grade li.grande{grid-column:span 2;grid-row:span 2}
+
+.fig{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:5px;border:0;border-radius:14px;background:#fff;cursor:pointer;
+  transform:rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 2px rgba(60,46,18,.08),0 14px 26px -14px rgba(92,70,26,.45);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.grande .fig{aspect-ratio:auto;height:100%;padding:7px}
+.fig img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#e9e3d4}
+.fig:hover{transform:rotate(0deg) translateY(-3px) scale(1.02);box-shadow:0 2px 4px rgba(60,46,18,.08),0 22px 34px -16px rgba(92,70,26,.5)}
+.fig:active{transform:rotate(0deg) scale(.97)}
+.tag{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px 5px 8px;
+  background:rgba(252,251,247,.94);color:var(--grafite);font-size:15px;font-weight:800;line-height:1.1;box-shadow:0 4px 10px -4px rgba(0,0,0,.25)}
+.tag svg{width:12px;height:12px;fill:currentColor}
+.grande .tag{left:14px;top:14px;font-size:16px;padding:7px 12px 7px 10px}
+
+.vazio{width:100%;aspect-ratio:9/16;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;
+  background:repeating-linear-gradient(135deg,rgba(148,112,46,.035) 0 8px,transparent 8px 16px);
+  outline:1.5px dashed rgba(148,112,46,.42);outline-offset:-1.5px}
+.vazio b{font:italic 600 40px/1 var(--serif);color:var(--ouro);opacity:.75}
+.vazio span{font-size:15px;line-height:1.2;color:var(--mudo);font-weight:600}
+.vazio.data span{color:var(--ouro-txt);font-weight:800}
+
+/* bilhete com dias e hora: cabe em 375 px (célula ~90 px) */
+.bilhete{width:100%;aspect-ratio:9/16;border-radius:6px;padding:10px 4px;display:flex;flex-direction:column;justify-content:center;gap:6px;
+  background:#fff8e6;transform:rotate(1.5deg);box-shadow:0 12px 22px -14px rgba(92,70,26,.45);text-align:center;overflow:hidden}
+.bilhete small{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ouro-txt)}
+.bilhete span{font:italic 600 15px/1.2 var(--serif);overflow-wrap:anywhere;hyphens:auto}
+
+/* venda, só no fim */
+.venda{padding-top:80px}
+.venda .miolo{padding:24px 20px;text-align:center}
+.venda p{margin:0 0 16px;font-size:16px;color:var(--mudo)}
+.venda p b{color:var(--grafite)}
+.venda .acoes{display:grid;gap:8px}
+.venda a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-size:15px;font-weight:800;text-decoration:none;
+  transition:transform .5s var(--ease)}
+.venda a:active{transform:scale(.97)}
+.venda .a1{background:var(--grafite);color:var(--creme)}
+.venda .a2{background:rgba(148,112,46,.1);color:var(--ouro-txt)}
+.fim{padding-top:56px}
+.fim h2{font:italic 700 28px/1.1 var(--serif);margin:0;text-align:center}
+
+footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--mudo);font-size:15px}
+
+/* janela do episódio */
+#tv{padding:0;border:0;margin:0;background:transparent;width:100vw;height:100dvh;max-width:none;max-height:none;color:var(--creme)}
+#tv[open]{display:flex;align-items:center;justify-content:center}
+#tv::backdrop{background:rgba(26,24,20,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.tela{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:500px;
+  padding:calc(8px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom));animation:sobe .6s var(--ease)}
+@keyframes sobe{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.tela-cab{width:100%;display:flex;align-items:center;gap:12px}
+.tela-cab div{flex:1;min-width:0}
+.tela-cab h2{margin:0;font:italic 700 22px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tela-cab p{margin:2px 0 0;font-size:15px;color:var(--champ);font-weight:700}
+.fechar{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--creme);
+  background:rgba(247,245,240,.14);box-shadow:inset 0 0 0 1px rgba(247,245,240,.22);transition:transform .5s var(--ease)}
+.fechar:active{transform:scale(.92)}
+.fechar svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+.moldura{position:relative;padding:6px;border-radius:28px;background:rgba(247,245,240,.08);box-shadow:inset 0 0 0 1px rgba(247,245,240,.14)}
+#video{display:block;aspect-ratio:9/16;width:auto;border-radius:22px;background:#000;
+  height:min(calc(100dvh - 262px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),calc((100vw - 40px) * 16 / 9),860px)}
+/* botão grande quando o navegador não deixa tocar sozinho (link direto, sem toque) */
+.assistir{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;
+  min-height:64px;padding:6px 26px 6px 8px;border:0;border-radius:999px;cursor:pointer;background:var(--creme);color:var(--grafite);
+  font-size:20px;font-weight:800;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);transition:transform .5s var(--ease)}
+.assistir .bola{width:50px;height:50px;background:var(--grafite);color:var(--creme)}
+.assistir .bola svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.assistir:active{transform:translate(-50%,-50%) scale(.96)}
+.assistir[hidden]{display:none}
+.tela .dividir{width:100%;margin:0}
+.tela .dividir{flex-wrap:nowrap}
+.tela .dividir .zap{flex:1 1 auto}
+.tela .nativo{flex:none;width:54px;padding:0;background:rgba(247,245,240,.14);color:var(--creme)}
+.tela .nativo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tela-pe{width:100%;display:flex;align-items:center;gap:10px}
+.tela-pe .conta{flex:1;text-align:center;font-size:15px;font-weight:700;color:rgba(247,245,240,.75)}
+.passo{display:inline-flex;align-items:center;gap:8px;min-height:48px;border:0;border-radius:999px;cursor:pointer;font-size:15px;font-weight:800;
+  background:var(--creme);color:var(--grafite);padding:4px 16px 4px 4px;transition:transform .5s var(--ease),opacity .3s var(--ease)}
+.passo.prox{padding:4px 4px 4px 16px}
+.passo .bola{width:40px;height:40px;background:rgba(148,112,46,.14)}
+.passo.ant:hover .bola{transform:translateX(-2px) scale(1.06)}
+.passo.prox:hover .bola{transform:translateX(2px) scale(1.06)}
+.passo:active{transform:scale(.97)}
+.passo:disabled{opacity:.3;cursor:default}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=989168169377888&ev=PageView&noscript=1"></noscript>
+<main>
+  <header class="topo">
+    <a class="voltar" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao site</a><br>
+    <span class="selo"><i></i>Álbum de figurinhas</span>
+    <h1>As novelas <span>de Marau</span></h1>
+    <p class="lead">Cinco novelas de humor do Residencial Alta Vista. Toque numa figurinha para assistir.</p>
+    <div class="casca placar" id="placar"><div class="miolo">
+      <b id="coladas">0</b>
+      <div class="txt"><small id="placarTxt">figurinhas coladas</small><div class="barra"><i></i></div></div>
+    </div></div>
+    <div class="dividir" data-album></div>
+  </header>
+
+  <section class="especial" id="especial" aria-labelledby="esp-t"></section>
+
+  <nav class="indice" aria-label="Novelas do álbum">
+    <h3>Neste álbum</h3>
+    <ol id="indice"></ol>
+  </nav>
+
+  <div id="paginas"></div>
+
+  <section class="fim" aria-labelledby="fim-t">
+    <h2 id="fim-t">Mande o álbum para alguém</h2>
+    <div class="dividir" data-album></div>
+  </section>
+
+  <aside class="venda" aria-label="Sobre o Residencial Alta Vista"><div class="casca"><div class="miolo">
+    <p><b>Gostou?</b> As novelas são do Residencial Alta Vista: apartamentos prontos em Marau.</p>
+    <div class="acoes">
+      <a class="a1" href="/disponibilidade">Ver os apartamentos</a>
+      <a class="a2" href="https://wa.me/5551995063600" target="_blank" rel="noopener">Falar com a construtora</a>
+    </div>
+  </div></div></aside>
+</main>
+<footer>Residencial Alta Vista, Marau/RS · Personagens de ficção</footer>
+
+<dialog id="tv" aria-labelledby="tvTitulo">
+  <div class="tela">
+    <div class="tela-cab">
+      <div><h2 id="tvTitulo"></h2><p id="tvEp"></p></div>
+      <button class="fechar" id="fechar" type="button" aria-label="Fechar o vídeo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="moldura">
+      <video id="video" controls playsinline preload="none"></video>
+      <button class="assistir" id="assistir" type="button" hidden><span class="bola"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg></span>Assistir</button>
+    </div>
+    <div class="dividir" id="tvDividir"></div>
+    <div class="tela-pe">
+      <button class="passo ant" id="ant" type="button"><span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span>Anterior</button>
+      <span class="conta" id="tvConta"></span>
+      <button class="passo prox" id="prox" type="button">Próximo<span class="bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* DADOS */
+const ALBUM = {
+  "midia": "/criativos/novelas/media/",
+  "site": "https://www.altavistamarau.com.br/novelas/",
+  "frase": "Cinco novelas de Marau, qual babado é o teu? 😂",
+  "chamada": {"titulo": "Chamada das cinco novelas", "data": "seg, 07/12", "video": "cinco-novelas-de-marau-teaser.mp4?v=2", "capa": "cinco-novelas-de-marau-teaser-capa.jpg"},
+  "novelas": [
+    {"slug": "a-outra-se-chama-alta", "titulo": "A outra se chama Alta", "dias": "Segundas e quintas", "hora": "19h",
+     "frase": "Quem é a tal da Alta? 😂",
+     "resumo": "A esposa lê no celular do marido: \"Linda. Vem hoje?\", de uma tal Alta V. A amiga atiça pelo telefone e ela vai atrás dele de disfarce.",
+     "episodios": [
+      {"ep": 0, "data": "dom, 13/12", "video": "a-outra-se-chama-alta-teaser.mp4?v=2", "capa": "a-outra-se-chama-alta-teaser-capa.jpg"},
+      {"ep": 1, "data": "seg, 14/12", "video": "a-outra-se-chama-alta-cap1.mp4", "capa": "a-outra-se-chama-alta-capa.jpg"},
+      {"ep": 2, "data": "qui, 17/12"}, {"ep": 3}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]},
+    {"slug": "a-nona-pulou-a-cerca", "titulo": "A nona pulou a cerca", "dias": "Segundas e quintas", "hora": "12h",
+     "frase": "Olha o babado da nona 😂",
+     "resumo": "A vizinha jura que a nona Rosa pula a cerca toda tarde, de batom e perfume. O nono acha um bilhete de um tal Lucas.",
+     "episodios": [
+      {"ep": 0, "data": "ter, 08/12", "video": "a-nona-pulou-a-cerca-teaser.mp4?v=2", "capa": "a-nona-pulou-a-cerca-teaser-capa.jpg"},
+      {"ep": 1, "data": "seg, 14/12", "video": "a-nona-pulou-a-cerca-cap1.mp4", "capa": "a-nona-pulou-a-cerca-capa.jpg"},
+      {"ep": 2, "data": "qui, 17/12"}, {"ep": 3}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]},
+    {"slug": "a-sogra-ouviu-tudo", "titulo": "A sogra ouviu tudo", "dias": "Terças e sextas", "hora": "19h",
+     "frase": "A sogra ouviu tudo 🙈",
+     "resumo": "A sogra veio passar \"só uma semana\" na casa da filha recém-casada e, à noite, ouve pela parede o que não devia.",
+     "episodios": [
+      {"ep": 0, "data": "qua, 09/12", "video": "a-sogra-ouviu-tudo-teaser.mp4?v=2", "capa": "a-sogra-ouviu-tudo-teaser-capa.jpg"},
+      {"ep": 1, "data": "ter, 15/12", "video": "a-sogra-ouviu-tudo-cap1.mp4", "capa": "a-sogra-ouviu-tudo-capa.jpg"},
+      {"ep": 2, "data": "sex, 18/12"}, {"ep": 3}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]},
+    {"slug": "dormindo-com-o-inimigo", "titulo": "Dormindo com o inimigo", "dias": "Quartas e sábados", "hora": "19h",
+     "frase": "A filha do gremista com um colorado 😱",
+     "resumo": "A filha dos gremistas chega às seis da manhã com um cachecol vermelho na bolsa.",
+     "episodios": [
+      {"ep": 0, "data": "qui, 10/12", "video": "dormindo-com-o-inimigo-teaser.mp4?v=2", "capa": "dormindo-com-o-inimigo-teaser-capa.jpg"},
+      {"ep": 1, "data": "qua, 16/12", "video": "dormindo-com-o-inimigo-cap1.mp4", "capa": "dormindo-com-o-inimigo-capa.jpg"},
+      {"ep": 2, "data": "sáb, 19/12"}, {"ep": 3}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]},
+    {"slug": "os-casos-da-carla", "titulo": "Os casos da Carla", "dias": "Quartas e sábados", "hora": "12h",
+     "frase": "A Carla tem uma planilha de casos 😂",
+     "resumo": "A mãe abre o notebook da Carla e acha uma planilha chamada \"Casos\", cheia de nomes de homens.",
+     "episodios": [
+      {"ep": 0, "data": "sex, 11/12", "video": "os-casos-da-carla-teaser.mp4?v=2", "capa": "os-casos-da-carla-teaser-capa.jpg"},
+      {"ep": 1, "data": "qua, 16/12", "video": "os-casos-da-carla-cap1.mp4", "capa": "os-casos-da-carla-capa.jpg"},
+      {"ep": 2, "data": "sáb, 19/12"}, {"ep": 3}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]}
+  ]
+};
+/* FIM DADOS */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const M = ALBUM.midia;
+const nomeEp = e => e.ep === 0 ? "Teaser" : "Capítulo " + e.ep;
+const curto = e => e.ep === 0 ? "Teaser" : "Cap. " + e.ep;
+const idEp = (slug, e) => slug + (e.ep === 0 ? "-teaser" : "-cap" + e.ep);
+const TORTO = [-1.6, 1.2, -0.7, 1.8, -1.2, 0.8, -1.9, 0.5, 1.4, -0.9, 1.1];
+const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+const ZAP_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17l10-10M9 7h8v8"/></svg>';
+const SHARE_ICO = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>';
+
+/* medição (gtag e pixel podem faltar se um bloqueador barrar) */
+const ga = (...a) => { try { window.gtag && gtag(...a); } catch (_) {} };
+const fb = (...a) => { try { window.fbq && fbq(...a); } catch (_) {} };
+
+/* botões de compartilhar: WhatsApp sempre, nativo se o aparelho tiver */
+function botoesDividir(frase, url, id, novela, episodio) {
+  const texto = frase + " " + url;
+  const nat = navigator.share ? `<button class="nativo" type="button" data-share>${SHARE_ICO}<span>Compartilhar</span></button>` : "";
+  return { html: `<a class="zap" data-zap href="https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Mandar no WhatsApp<span class="bola">${ZAP_ICO}</span></a>${nat}`,
+    ligar(box) {
+      box.querySelector("[data-zap]").onclick = () => {
+        ga("event", "share", {method: "whatsapp", item_id: id});
+        fb("trackCustom", "CompartilharNovela", {metodo: "whatsapp", item_id: id, novela, episodio});
+      };
+      const b = box.querySelector("[data-share]");
+      if (b) b.onclick = () => {
+        ga("event", "share", {method: "nativo", item_id: id});
+        fb("trackCustom", "CompartilharNovela", {metodo: "nativo", item_id: id, novela, episodio});
+        navigator.share({text: frase, url}).catch(() => {});
+      };
+    }};
+}
+document.querySelectorAll("[data-album]").forEach(box => {
+  const d = botoesDividir(ALBUM.frase, ALBUM.site, "album", "Álbum", "todos");
+  box.innerHTML = d.html; d.ligar(box);
+});
+
+/* lista plana do que está pronto, na ordem do álbum (para anterior/próximo e link direto) */
+const PRONTOS = [];
+function figurinha(item, p, tag, r) {
+  const i = PRONTOS.push({...p, video: item.video, capa: item.capa}) - 1;
+  return `<button class="fig" type="button" data-i="${i}" style="--r:${r}deg"
+    aria-label="${esc(p.titulo)}, ${esc(p.ep)}. Tocar para assistir">
+    <img src="${esc(M + item.capa)}" alt="" loading="lazy" decoding="async" width="720" height="1280">
+    <span class="tag">${PLAY}${esc(tag)}</span></button>`;
+}
+
+const ch = ALBUM.chamada;
+$("#especial").innerHTML = `<span class="selo"><i></i>Figurinha brilhante</span>
+  <h2 id="esp-t">${esc(ch.titulo)}</h2><p>As cinco juntas, numa chamada só. Sai ${esc(ch.data)}.</p>
+  ${ch.video ? figurinha(ch, {id: "chamada", titulo: "As cinco novelas", ep: "Chamada, " + ch.data, frase: ALBUM.frase}, "Chamada", -2)
+             : `<div class="vazio data" style="width:62%;margin:0 auto"><b>★</b><span>Sai ${esc(ch.data)}</span></div>`}`;
+
+let total = 1, coladas = ch.video ? 1 : 0;
+$("#indice").innerHTML = ALBUM.novelas.map((n, k) =>
+  `<li><a href="#${n.slug}"><span class="n">${k + 1}</span><span class="t">${esc(n.titulo)}</span><span class="bola">${SETA}</span></a></li>`).join("");
+
+$("#paginas").innerHTML = ALBUM.novelas.map((n, k) => {
+  const prontos = n.episodios.filter(e => e.video).length;
+  total += n.episodios.length; coladas += prontos;
+  const slots = n.episodios.map((e, j) => {
+    const cls = e.ep === 0 ? ' class="grande"' : "";
+    if (e.video) return `<li${cls}>${figurinha(e, {id: idEp(n.slug, e), titulo: n.titulo, ep: nomeEp(e) + (e.data ? ", " + e.data : ""), frase: n.frase}, curto(e), TORTO[j % TORTO.length])}</li>`;
+    return `<li${cls}><div class="vazio${e.data ? " data" : ""}"><b>${e.ep === 0 ? "T" : e.ep}</b>
+      <span>${e.data ? "Sai " + esc(e.data) : "Em breve"}</span></div></li>`;
+  }).join("");
+  return `<section class="pagina" id="${n.slug}" aria-labelledby="t-${n.slug}"><div class="casca"><div class="miolo">
+    <div class="cab"><span class="selo"><i></i>Novela ${k + 1} de ${ALBUM.novelas.length}</span>
+      <h2 id="t-${n.slug}">${esc(n.titulo)}</h2>
+      <p class="resumo">${esc(n.resumo)}</p>
+      <div class="meta"><span>${prontos} de ${n.episodios.length} coladas</span></div></div>
+    <ul class="grade">${slots}<li><div class="bilhete"><small>No ar</small><span>${esc(n.dias)}</span><span>${esc(n.hora)}</span></div></li></ul>
+  </div></div></section>`;
+}).join("");
+
+$("#coladas").textContent = coladas;
+$("#placarTxt").textContent = `de ${total} figurinhas coladas`;
+$("#placar").style.setProperty("--p", coladas / total);
+$("#placar").setAttribute("aria-label", `${coladas} de ${total} figurinhas coladas`);
+
+/* janela do episódio: abrir, trocar, fechar (botão, fora, Esc, voltar do celular); o hash leva o id do episódio */
+const tv = $("#tv"), video = $("#video"), assistir = $("#assistir");
+let atual = -1, origem = null;
+
+function carregar(i) {
+  const p = PRONTOS[i]; atual = i;
+  $("#tvTitulo").textContent = p.titulo;
+  $("#tvEp").textContent = p.ep;
+  $("#tvConta").textContent = `${i + 1} de ${PRONTOS.length}`;
+  $("#ant").disabled = i === 0;
+  $("#prox").disabled = i === PRONTOS.length - 1;
+  history.replaceState({tv: 1}, "", "#" + p.id);
+  const d = botoesDividir(p.frase, ALBUM.site + "#" + p.id, p.id, p.titulo, p.ep);
+  $("#tvDividir").innerHTML = d.html; d.ligar($("#tvDividir"));
+  assistir.hidden = true;
+  video.poster = M + p.capa;
+  video.src = M + p.video;
+  video.muted = false;
+  // sem toque (link direto) o navegador barra o som: aparece o botão grande "Assistir"
+  video.play().catch(() => { assistir.hidden = false; });
+  ga("event", "assistir_episodio", {novela: p.titulo, episodio: p.ep});
+  fb("track", "ViewContent", {content_name: p.titulo + " · " + p.ep});
+}
+function abrir(i, btn) {
+  origem = btn;
+  if (!tv.open) { tv.showModal(); history.pushState({tv: 1}, ""); }
+  carregar(i);
+}
+function fecharJa() {
+  video.pause(); video.removeAttribute("src"); video.load();
+  if (tv.open) tv.close();
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (origem) origem.focus({preventScroll: true});
+}
+function pedirFechar() { if (history.state && history.state.tv) history.back(); else fecharJa(); }
+
+document.addEventListener("click", e => { const b = e.target.closest(".fig"); if (b) abrir(+b.dataset.i, b); });
+assistir.addEventListener("click", () => { assistir.hidden = true; video.muted = false; video.play().catch(() => {}); });
+video.addEventListener("play", () => { assistir.hidden = true; });
+$("#fechar").addEventListener("click", pedirFechar);
+$("#ant").addEventListener("click", () => atual > 0 && carregar(atual - 1));
+$("#prox").addEventListener("click", () => atual < PRONTOS.length - 1 && carregar(atual + 1));
+tv.addEventListener("click", e => { if (e.target === tv || e.target.classList.contains("tela")) pedirFechar(); });
+tv.addEventListener("cancel", e => { e.preventDefault(); pedirFechar(); });
+addEventListener("popstate", () => { if (tv.open) fecharJa(); });
+
+/* link direto /novelas/#<id>: a entrada atual vira o álbum sem hash e a janela abre por cima (voltar fecha) */
+function abrirPeloHash() {
+  const alvo = PRONTOS.findIndex(p => "#" + p.id === location.hash);
+  if (alvo < 0 || tv.open) return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  abrir(alvo, document.querySelector(`.fig[data-i="${alvo}"]`));
+  return true;
+}
+if (!abrirPeloHash() && history.state && history.state.tv) history.replaceState(null, "");
+addEventListener("hashchange", abrirPeloHash);
+</script>
+</body>
+</html>

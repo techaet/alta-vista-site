@@ -144,6 +144,7 @@ function Header() {
       <Brand />
       <nav className={`nav ${open ? "nav-open" : ""}`}>
         {links.map(([label, href]) => <Link key={href} href={href} className={location === href ? "active" : ""} onClick={() => setOpen(false)}>{label}</Link>)}
+        <a href="/novelas/" className="nav-novelas" onClick={() => setOpen(false)}><span className="nav-novelas-dot" aria-hidden="true" />Novelas</a>
         <Link href="/materiais" className="nav-materials" onClick={() => setOpen(false)}>Materiais <Download size={14} /></Link>
       </nav>
       <div className="header-actions"><a className="text-link" href={whatsapp} target="_blank" rel="noreferrer">Falar com a construtora <ArrowUpRight size={16} /></a><button className="menu-button" aria-label="Abrir menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
@@ -155,7 +156,7 @@ function Footer() {
   return <footer className="footer">
     <div className="container footer-grid">
       <div><Brand light /><p className="footer-copy">Um jeito mais alto de viver Marau.<br />Apartamentos prontos para morar ou investir.</p></div>
-      <div><p className="footer-label">NAVEGAÇÃO</p><div className="footer-links"><Link href="/residencial">O Residencial</Link><Link href="/apartamentos">Apartamentos</Link><Link href="/localizacao">Localização</Link><Link href="/blog">Blog</Link></div></div>
+      <div><p className="footer-label">NAVEGAÇÃO</p><div className="footer-links"><Link href="/residencial">O Residencial</Link><Link href="/apartamentos">Apartamentos</Link><Link href="/localizacao">Localização</Link><Link href="/blog">Blog</Link><a href="/novelas/">Novelas de Marau</a></div></div>
       <div><p className="footer-label">MATERIAIS</p><div className="footer-links"><Link href="/materiais">Baixar materiais</Link><a href={tableFile} download>Tabela comercial PDF</a><a href={plantaFile} download>Planta do apartamento</a><Link href="/simulador">Simular parcela</Link></div></div>
       <div><p className="footer-label">ATENDIMENTO</p><div className="footer-contact"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a href="mailto:fzmarau@gmail.com">fzmarau@gmail.com</a><a href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noreferrer"><Instagram size={15} /> Instagram</a></div></div>
     </div>
@@ -267,6 +268,14 @@ const homeLd = [{
     availability: "https://schema.org/InStock",
   },
 }];
+const novelas = [["a-outra-se-chama-alta", "A outra se chama Alta"], ["a-nona-pulou-a-cerca", "A nona pulou a cerca"], ["a-sogra-ouviu-tudo", "A sogra ouviu tudo"], ["dormindo-com-o-inimigo", "Dormindo com o inimigo"], ["os-casos-da-carla", "Os casos da Carla"]];
+function NovelasBand() {
+  return <section className="novelas-band" aria-labelledby="novelas-titulo"><div className="container novelas-grid">
+    <div className="novelas-copy"><Eyebrow>NOVELAS DE MARAU · NOVO</Eyebrow><h2 id="novelas-titulo">Cinco novelas de humor. Um babado por capítulo.</h2><p>A nona que pula a cerca, a sogra que ouviu tudo, a filha do gremista com um colorado. Capítulos novos de segunda a sábado.</p><a href="/novelas/" className="button button-champagne">Assistir às novelas <Play size={15} /></a></div>
+    <div className="novelas-stickers">{novelas.map(([slug, nome]) => <a key={slug} href={`/novelas/#${slug}-teaser`} className="novelas-sticker" aria-label={`Assistir ao teaser de ${nome}`}><img src={`/criativos/novelas/media/${slug}-teaser-capa.jpg`} alt="" loading="lazy" decoding="async" width="720" height="1280" /></a>)}</div>
+  </div></section>;
+}
+
 function Home() {
   useDocumentMeta("Residencial Alta Vista · Apartamentos prontos em Marau/RS", "Apartamentos de 76,90 m² privativos, suíte, sacada com churrasqueira e 2 vagas, prontos para morar em Marau/RS. Condição especial disponível.", "/");
   useJsonLd(homeLd);
@@ -274,9 +283,10 @@ function Home() {
     <section className="hero">
       <img className="hero-image" src={hero} alt="Fachada do Residencial Alta Vista" fetchPriority="high" decoding="async" />
       <div className="hero-overlay" />
-      <div className="container hero-content"><div className="hero-copy"><Eyebrow>RESIDENCIAL ALTA VISTA · MARAU / RS</Eyebrow><h1>O espaço certo para viver Marau de um jeito mais alto.</h1><p>{capitalize(numWords.m[units.length])} apartamentos prontos, com conforto, acabamento e uma localização que acompanha a sua rotina.</p><ScarcityBadge className="scarcity-hero" /><div className="hero-buttons"><Link href="/apartamentos" className="button button-champagne">Conheça os apartamentos <MoveRight size={17} /></Link><a href={mapUrl} target="_blank" rel="noreferrer" className="button button-ghost">Ver localização <MapPin size={16} /></a></div></div><div className="hero-note"><span className="note-line" /><span>Imóvel pronto<br />Documentação regular</span></div></div>
+      <div className="container hero-content"><div className="hero-copy"><a href="/novelas/" className="hero-novelas"><Play size={13} /> Novo: assista às Novelas de Marau</a><Eyebrow>RESIDENCIAL ALTA VISTA · MARAU / RS</Eyebrow><h1>O espaço certo para viver Marau de um jeito mais alto.</h1><p>{capitalize(numWords.m[units.length])} apartamentos prontos, com conforto, acabamento e uma localização que acompanha a sua rotina.</p><ScarcityBadge className="scarcity-hero" /><div className="hero-buttons"><Link href="/apartamentos" className="button button-champagne">Conheça os apartamentos <MoveRight size={17} /></Link><a href={mapUrl} target="_blank" rel="noreferrer" className="button button-ghost">Ver localização <MapPin size={16} /></a></div></div><div className="hero-note"><span className="note-line" /><span>Imóvel pronto<br />Documentação regular</span></div></div>
       <div className="hero-bottom"><span>SCROLL PARA EXPLORAR</span><span className="hero-line" /><span>01 / 05</span></div>
     </section>
+    <NovelasBand />
     <section className="intro section-pad"><div className="container intro-grid"><div className="intro-stamp"><span>AV</span><small>UM NOVO<br />HORIZONTE</small></div><SectionTitle eyebrow="UM LAR BEM RESOLVIDO" title="Conforto para hoje. Um patrimônio para amanhã." copy="O Alta Vista combina uma planta inteligente, acabamentos qualificados e a praticidade de um imóvel novo, pronto para receber a sua história." /><div className="intro-aside"><p>Em Marau, onde a vida urbana encontra a tranquilidade de uma cidade em movimento.</p><Link href="/residencial" className="arrow-link">Descubra o residencial <ArrowUpRight size={17} /></Link></div></div></section>
     <section className="numbers"><div className="container number-grid"><div><strong>76,90</strong><span>m² privativos</span></div><div><strong>137,87</strong><span>m² área total</span></div><div><strong>02</strong><span>dormitórios · 1 suíte</span></div><div><strong>02</strong><span>vagas por apartamento</span></div></div></section>
     <section className="feature section-pad"><div className="container feature-grid"><div className="feature-image image-frame"><img src={interior} alt="Sala integrada à cozinha americana" /><span className="image-tag">DETALHE · INTERIORES</span></div><div className="feature-copy"><Eyebrow>FEITO PARA A ROTINA</Eyebrow><h2>Planta inteligente, espaços que conversam.</h2><p>Sala de estar e jantar integradas à cozinha americana, sacada com churrasqueira e uma suíte que preserva a intimidade. Cada ambiente foi pensado para funcionar bem — nos dias comuns e nos momentos especiais.</p><div className="feature-list"><div><Check size={16} /> Dois banheiros</div><div><Check size={16} /> Sacada com churrasqueira</div><div><Check size={16} /> Cozinha americana</div><div><Check size={16} /> Área de serviço compacta</div></div><Link href="/apartamentos" className="arrow-link">Ver a planta e os acabamentos <ArrowUpRight size={17} /></Link></div></div></section>

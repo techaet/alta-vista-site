@@ -115,3 +115,22 @@
 .sim-legal a{text-decoration:underline}
 @media(max-width:900px){.sim-grid{grid-template-columns:1fr;gap:36px}.sim-resultado{position:static;padding:30px 22px}.sim-como{padding-block:64px}}
 @media(max-width:420px){.sim-andares{grid-template-columns:1fr 1fr;gap:8px}.sim-andares label{padding:13px}.sim-lista{grid-template-columns:1fr}}
+
+/* Novelas de Marau (07/12/2026): selo no hero, item do menu e faixa logo depois do hero */
+.hero-novelas{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:9px 15px;border-radius:999px;background:var(--graphite);color:var(--champagne);font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:0 10px 24px rgba(37,38,36,.18);transition:transform .2s var(--ease)}
+.hero-novelas:hover{transform:translateY(-2px)}.hero-novelas:focus-visible,.novelas-sticker:focus-visible,.nav-novelas:focus-visible{outline:3px solid var(--champagne);outline-offset:3px}
+.nav-novelas{display:inline-flex;align-items:center;gap:7px;color:var(--ink)!important;font-weight:800}.nav-novelas-dot{width:7px;height:7px;border-radius:50%;background:#c0392b;animation:scarcity-pulse 2.4s ease-out infinite}
+.novelas-band{background:var(--graphite);color:var(--white);padding:84px 0;overflow:hidden}
+.novelas-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.novelas-band .eyebrow{color:var(--champagne)}
+.novelas-copy h2{font:600 clamp(42px,4.6vw,66px)/.93 var(--serif);letter-spacing:-.035em;margin:0;max-width:560px}
+.novelas-copy p{color:#c0c1ba;max-width:440px;margin:24px 0 30px;font-size:15px}
+.novelas-stickers{display:flex;justify-content:center;padding:20px 0}
+.novelas-sticker{flex:0 0 auto;width:150px;margin-left:-26px;padding:6px;background:#fffefa;border-radius:10px;box-shadow:0 16px 34px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
+.novelas-sticker:first-child{margin-left:0}
+.novelas-sticker:nth-child(1){transform:rotate(-6deg)}.novelas-sticker:nth-child(2){transform:rotate(3deg) translateY(18px)}.novelas-sticker:nth-child(3){transform:rotate(-2deg)}.novelas-sticker:nth-child(4){transform:rotate(5deg) translateY(16px)}.novelas-sticker:nth-child(5){transform:rotate(-4deg)}
+.novelas-sticker:hover{transform:rotate(0) translateY(-10px) scale(1.04);z-index:1}
+.novelas-sticker img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:6px}
+@media (max-width:900px){.novelas-grid{grid-template-columns:1fr;gap:34px}.novelas-stickers{justify-content:flex-start;overflow-x:auto;padding:20px 4px 28px;scroll-snap-type:x mandatory}.novelas-sticker{width:128px;margin-left:-14px;scroll-snap-align:start}}
+@media (max-width:680px){.novelas-band{padding:64px 0}.novelas-copy h2{font-size:44px}.hero-novelas{margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){.nav-novelas-dot{animation:none}}
