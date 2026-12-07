@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b2c2a">
+<title>Álbum das novelas do Alta Vista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600;1,9..144,800&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{
+  --grafite:#2b2c2a; --folha:#f7f5f0; --encaixe:#ece5d3; --linha:#e2dccd;
+  --dourado:#94702e; --champanhe:#d7b979; --tinta:#2b2c2a; --apagado:#5f5c53; --tracejado:#b9a673;
+  --serifa:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lado:max(16px, env(safe-area-inset-left));
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--grafite);color:var(--tinta);font:500 16px/1.5 var(--sans)}
+.album{max-width:480px;margin:0 auto;background:var(--folha);min-height:100vh;box-shadow:0 0 60px rgba(0,0,0,.35)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dourado);outline-offset:4px;border-radius:4px}
+
+/* capa dura do álbum */
+.capa{background:var(--grafite);color:var(--folha);padding:calc(20px + env(safe-area-inset-top)) var(--lado) 22px}
+.moldura{border:1px solid var(--champanhe);outline:1px solid rgba(215,185,121,.45);outline-offset:4px;border-radius:3px;padding:26px 20px 22px;text-align:center}
+.apresenta{margin:0;font-size:15px;color:var(--champanhe);font-weight:700}
+.capa h1{margin:10px 0 18px;font:italic 800 clamp(36px,11vw,46px)/1.02 var(--serifa);color:var(--champanhe);letter-spacing:-.01em}
+.conta{margin:0;font-size:17px}
+.conta strong{font:700 24px/1 var(--serifa);color:var(--champanhe)}
+.barra{height:8px;margin:10px auto 0;max-width:260px;background:rgba(247,245,240,.16);border-radius:8px;overflow:hidden}
+.barra span{display:block;height:100%;background:var(--champanhe);border-radius:8px}
+.dica{margin:16px 0 0;font-size:15px;color:rgba(247,245,240,.82)}
+
+/* figurinha (pronta) e espaço vazio */
+.fig{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;width:100%;text-align:center;display:block;-webkit-tap-highlight-color:transparent}
+.foto{position:relative;display:block;aspect-ratio:9/16;border:5px solid #fff;border-radius:6px;overflow:hidden;background:var(--encaixe);
+  transform:rotate(var(--giro,0deg));box-shadow:0 1px 1px rgba(43,44,42,.12),0 8px 16px -8px rgba(43,44,42,.55);transition:transform .18s ease}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.38) 0 14%,rgba(255,255,255,0) 30%);pointer-events:none}
+.toca{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(43,44,42,.82);display:grid;place-items:center}
+.toca svg{width:12px;height:12px;margin-left:2px;fill:#fff}
+.fig:active .foto{transform:rotate(0deg) scale(.96)}
+.vazio{display:grid;place-items:center;aspect-ratio:9/16;border:2px dashed var(--tracejado);border-radius:6px;background:var(--encaixe)}
+.vazio span{font:700 44px/1 var(--serifa);color:#a8935f}
+.rot{display:block;margin-top:9px;font-weight:800;font-size:15px;line-height:1.25}
+.quando{display:block;font-size:15px;line-height:1.3;color:var(--apagado)}
+
+/* figurinha de abertura */
+.abertura{padding:26px var(--lado) 6px}
+.abertura .fig{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center;text-align:left}
+.abertura .foto{--giro:-2deg}
+.abertura .rot{margin:0;font:italic 600 24px/1.15 var(--serifa)}
+.abertura .quando{margin-top:6px;font-size:16px}
+.abertura .assistir{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--grafite);color:var(--folha);font-weight:800;font-size:15px}
+.abertura .assistir svg{width:12px;height:12px;fill:currentColor}
+
+/* índice */
+.indice{margin:22px var(--lado) 0;padding:16px 0 4px;border-top:1px solid var(--linha)}
+.indice h2{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--apagado)}
+.indice ol{list-style:none;margin:0;padding:0}
+.indice a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 0;text-decoration:none;border-bottom:1px solid var(--linha);min-height:44px}
+.indice a span:first-child{font:italic 600 19px/1.25 var(--serifa)}
+.indice a span:last-child{font-size:15px;color:var(--apagado);white-space:nowrap}
+
+/* página de cada novela */
+.pagina{padding:34px var(--lado) 8px;scroll-margin-top:8px}
+.pagina+.pagina{border-top:1px solid var(--linha)}
+.pagina h2{margin:0;font:italic 800 31px/1.08 var(--serifa);letter-spacing:-.01em}
+.dias{margin:8px 0 0;font-weight:800;color:var(--dourado);font-size:16px}
+.resumo{margin:10px 0 0;font-size:16px;line-height:1.55;max-width:38em}
+.coladas{margin:8px 0 0;font-size:15px;color:var(--apagado)}
+.grade{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px}
+.grade li{text-align:center}
+
+.rodape{padding:34px var(--lado) calc(28px + env(safe-area-inset-bottom));text-align:center;font-size:15px;color:var(--apagado)}
+
+/* janela do vídeo */
+dialog{border:0;padding:0;margin:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;color:var(--folha)}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog::backdrop{background:rgba(20,20,18,.95)}
+.caixa{width:min(100%,480px);padding:calc(10px + env(safe-area-inset-top)) var(--lado) calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}
+dialog[open] .caixa{animation:abre .22s ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.topo{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topo p{margin:0}
+.j-novela{font:italic 600 20px/1.15 var(--serifa);color:var(--champanhe)}
+.j-ep{font-size:15px;color:rgba(247,245,240,.85)}
+.fechar{appearance:none;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--folha);color:var(--grafite);font:800 16px var(--sans);cursor:pointer}
+.fechar svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+video{display:block;background:#000;border-radius:10px;aspect-ratio:9/16;
+  width:min(100%, calc((100vh - 170px) * 9 / 16));width:min(100%, calc((100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 9 / 16))}
+.nav{width:100%;display:flex;justify-content:space-between;gap:12px}
+.nav button{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border:1px solid rgba(215,185,121,.6);border-radius:999px;background:transparent;color:var(--folha);font:700 15px var(--sans);cursor:pointer}
+.nav button svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav button:disabled{opacity:.35;cursor:default}
+dialog :focus-visible{outline-color:var(--champanhe)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .foto{transition:none}
+  dialog[open] .caixa{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="album">
+  <header class="capa">
+    <div class="moldura">
+      <p class="apresenta">Residencial Alta Vista apresenta</p>
+      <h1>Álbum das novelas de Marau</h1>
+      <p class="conta"><strong id="n-coladas">0</strong> de <span id="n-total">0</span> figurinhas coladas</p>
+      <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+      <p class="dica">Toque numa figurinha para assistir. As que faltam vão chegando a cada capítulo.</p>
+    </div>
+  </header>
+  <main>
+    <section class="abertura" id="abertura" aria-label="Figurinha de abertura"></section>
+    <nav class="indice" aria-labelledby="t-indice">
+      <h2 id="t-indice">Novelas deste álbum</h2>
+      <ol id="indice"></ol>
+    </nav>
+    <div id="paginas"></div>
+  </main>
+  <footer class="rodape">Residencial Alta Vista, Marau/RS · Personagens de ficção</footer>
+</div>
+
+<dialog id="janela" aria-labelledby="j-novela" aria-describedby="j-ep">
+  <div class="caixa">
+    <div class="topo">
+      <div><p class="j-novela" id="j-novela"></p><p class="j-ep" id="j-ep"></p></div>
+      <button class="fechar" id="j-fechar" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>Fechar</button>
+    </div>
+    <video id="j-video" controls playsinline preload="none"></video>
+    <div class="nav">
+      <button type="button" id="j-ant"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg>Anterior</button>
+      <button type="button" id="j-prox">Próximo<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* DADOS */
+const ALBUM = {
+  "midia": "../media/",
+  "abertura": {"titulo": "Chamada das cinco novelas", "quando": "sex, 11/12", "video": "cinco-novelas-de-marau-teaser.mp4", "capa": "cinco-novelas-de-marau-teaser-capa.jpg"},
+  "novelas": [
+    {"slug": "a-outra-se-chama-alta", "titulo": "A outra se chama Alta", "dias": "Segundas e quintas, 19h",
+     "resumo": "A esposa lê no celular do marido: “Linda. Vem hoje?”, de uma tal Alta V. A amiga atiça pelo telefone e ela vai atrás dele de disfarce.",
+     "episodios": [
+      {"n": 0, "quando": "dom, 13/12", "video": "a-outra-se-chama-alta-teaser.mp4", "capa": "a-outra-se-chama-alta-teaser-capa.jpg"},
+      {"n": 1, "quando": "seg, 14/12", "video": "a-outra-se-chama-alta-cap1.mp4", "capa": "a-outra-se-chama-alta-capa.jpg"},
+      {"n": 2, "quando": "qui, 17/12", "video": null, "capa": null},
+      {"n": 3, "quando": null, "video": null, "capa": null},
+      {"n": 4, "quando": null, "video": null, "capa": null},
+      {"n": 5, "quando": null, "video": null, "capa": null},
+      {"n": 6, "quando": null, "video": null, "capa": null},
+      {"n": 7, "quando": null, "video": null, "capa": null},
+      {"n": 8, "quando": null, "video": null, "capa": null},
+      {"n": 9, "quando": null, "video": null, "capa": null},
+      {"n": 10, "quando": null, "video": null, "capa": null}
+     ]},
+    {"slug": "a-nona-pulou-a-cerca", "titulo": "A nona pulou a cerca", "dias": "Segundas e quintas, 12h",
+     "resumo": "A vizinha jura que a nona Rosa pula a cerca toda tarde, de batom e perfume. O nono acha um bilhete de um tal Lucas.",
+     "episodios": [
+      {"n": 0, "quando": "ter, 08/12", "video": "a-nona-pulou-a-cerca-teaser.mp4", "capa": "a-nona-pulou-a-cerca-teaser-capa.jpg"},
+      {"n": 1, "quando": "seg, 14/12", "video": "a-nona-pulou-a-cerca-cap1.mp4", "capa": "a-nona-pulou-a-cerca-capa.jpg"},
+      {"n": 2, "quando": "qui, 17/12", "video": null, "capa": null},
+      {"n": 3, "quando": null, "video": null, "capa": null},
+      {"n": 4, "quando": null, "video": null, "capa": null},
+      {"n": 5, "quando": null, "video": null, "capa": null},
+      {"n": 6, "quando": null, "video": null, "capa": null},
+      {"n": 7, "quando": null, "video": null, "capa": null},
+      {"n": 8, "quando": null, "video": null, "capa": null},
+      {"n": 9, "quando": null, "video": null, "capa": null},
+      {"n": 10, "quando": null, "video": null, "capa": null}
+     ]},
+    {"slug": "a-sogra-ouviu-tudo", "titulo": "A sogra ouviu tudo", "dias": "Terças e sextas, 19h",
+     "resumo": "A sogra veio passar “só uma semana” na casa da filha recém-casada e, à noite, ouve pela parede o que não devia.",
+     "episodios": [
+      {"n": 0, "quando": "qua, 09/12", "video": "a-sogra-ouviu-tudo-teaser.mp4", "capa": "a-sogra-ouviu-tudo-teaser-capa.jpg"},
+      {"n": 1, "quando": "ter, 15/12", "video": "a-sogra-ouviu-tudo-cap1.mp4", "capa": "a-sogra-ouviu-tudo-capa.jpg"},
+      {"n": 2, "quando": "sex, 18/12", "video": null, "capa": null},
+      {"n": 3, "quando": null, "video": null, "capa": null},
+      {"n": 4, "quando": null, "video": null, "capa": null},
+      {"n": 5, "quando": null, "video": null, "capa": null},
+      {"n": 6, "quando": null, "video": null, "capa": null},
+      {"n": 7, "quando": null, "video": null, "capa": null},
+      {"n": 8, "quando": null, "video": null, "capa": null},
+      {"n": 9, "quando": null, "video": null, "capa": null},
+      {"n": 10, "quando": null, "video": null, "capa": null}
+     ]},
+    {"slug": "dormindo-com-o-inimigo", "titulo": "Dormindo com o inimigo", "dias": "Quartas e sábados, 19h",
+     "resumo": "A filha dos gremistas chega às seis da manhã com um cachecol vermelho na bolsa.",
+     "episodios": [
+      {"n": 0, "quando": "qui, 10/12", "video": "dormindo-com-o-inimigo-teaser.mp4", "capa": "dormindo-com-o-inimigo-teaser-capa.jpg"},
+      {"n": 1, "quando": "qua, 16/12", "video": "dormindo-com-o-inimigo-cap1.mp4", "capa": "dormindo-com-o-inimigo-capa.jpg"},
+      {"n": 2, "quando": "sáb, 19/12", "video": null, "capa": null},
+      {"n": 3, "quando": null, "video": null, "capa": null},
+      {"n": 4, "quando": null, "video": null, "capa": null},
+      {"n": 5, "quando": null, "video": null, "capa": null},
+      {"n": 6, "quando": null, "video": null, "capa": null},
+      {"n": 7, "quando": null, "video": null, "capa": null},
+      {"n": 8, "quando": null, "video": null, "capa": null},
+      {"n": 9, "quando": null, "video": null, "capa": null},
+      {"n": 10, "quando": null, "video": null, "capa": null}
+     ]},
+    {"slug": "os-casos-da-carla", "titulo": "Os casos da Carla", "dias": "Quartas e sábados, 12h",
+     "resumo": "A mãe abre o notebook da Carla e acha uma planilha chamada “Casos”, cheia de nomes de homens.",
+     "episodios": [
+      {"n": 0, "quando": "sex, 11/12", "video": "os-casos-da-carla-teaser.mp4", "capa": "os-casos-da-carla-teaser-capa.jpg"},
+      {"n": 1, "quando": "qua, 16/12", "video": "os-casos-da-carla-cap1.mp4", "capa": "os-casos-da-carla-capa.jpg"},
+      {"n": 2, "quando": "sáb, 19/12", "video": null, "capa": null},
+      {"n": 3, "quando": null, "video": null, "capa": null},
+      {"n": 4, "quando": null, "video": null, "capa": null},
+      {"n": 5, "quando": null, "video": null, "capa": null},
+      {"n": 6, "quando": null, "video": null, "capa": null},
+      {"n": 7, "quando": null, "video": null, "capa": null},
+      {"n": 8, "quando": null, "video": null, "capa": null},
+      {"n": 9, "quando": null, "video": null, "capa": null},
+      {"n": 10, "quando": null, "video": null, "capa": null}
+     ]}
+  ]
+};
+/* FIM DADOS */
+
+(function () {
+  const M = ALBUM.midia;
+  const GIROS = [-1.4, 1.1, -0.6, 1.7, -1.1, 0.7, -1.8, 0.9, -0.3, 1.4, -1.6];
+  const TOCA = '<span class="toca" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z"/></svg></span>';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const nomeEp = ep => ep.n === 0 ? "Teaser" : "Capítulo " + ep.n;
+
+  // Lista plana dos episódios prontos, na ordem do álbum (para Anterior/Próximo).
+  const prontos = [];
+  let total = 1, coladas = 0;
+
+  const a = ALBUM.abertura;
+  if (a.video) { coladas++; prontos.push({novela: "As novelas de Marau", ep: a.titulo, video: a.video, capa: a.capa}); }
+  document.getElementById("abertura").innerHTML = a.video
+    ? `<button class="fig" type="button" data-i="0" aria-label="Assistir ${esc(a.titulo)}">
+         <span class="foto"><img src="${M + esc(a.capa)}" alt="" width="720" height="1280">${TOCA}</span>
+         <span><span class="rot">${esc(a.titulo)}</span><span class="quando">Estreia ${esc(a.quando)}</span>
+         <span class="assistir"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l11 6-11 6z"/></svg>Assistir</span></span>
+       </button>`
+    : `<div class="fig"><span class="vazio"><span aria-hidden="true">★</span></span>
+         <span><span class="rot">${esc(a.titulo)}</span><span class="quando">Sai ${esc(a.quando)}</span></span></div>`;
+
+  let indice = "", paginas = "";
+  ALBUM.novelas.forEach(nv => {
+    let celulas = "", n = 0;
+    nv.episodios.forEach((ep, k) => {
+      total++;
+      const nome = nomeEp(ep);
+      if (ep.video) {
+        n++; coladas++;
+        const i = prontos.push({novela: nv.titulo, ep: nome, video: ep.video, capa: ep.capa}) - 1;
+        celulas += `<li><button class="fig" type="button" data-i="${i}" aria-label="Assistir ${esc(nv.titulo)}, ${nome}">
+          <span class="foto" style="--giro:${GIROS[k % GIROS.length]}deg"><img src="${M + esc(ep.capa)}" alt="" loading="lazy" width="720" height="1280">${TOCA}</span>
+          <span class="rot">${nome}</span>${ep.quando ? `<span class="quando">${esc(ep.quando)}</span>` : ""}</button></li>`;
+      } else {
+        celulas += `<li><span class="vazio"><span aria-hidden="true">${ep.n === 0 ? "T" : ep.n}</span></span>
+          <span class="rot">${nome}</span><span class="quando">${ep.quando ? "Sai " + esc(ep.quando) : "Em breve"}</span></li>`;
+      }
+    });
+    const qtd = `${n} de ${nv.episodios.length} coladas`;
+    indice += `<li><a href="#${esc(nv.slug)}"><span>${esc(nv.titulo)}</span><span>${qtd}</span></a></li>`;
+    paginas += `<section class="pagina" id="${esc(nv.slug)}" aria-labelledby="t-${esc(nv.slug)}">
+      <h2 id="t-${esc(nv.slug)}">${esc(nv.titulo)}</h2>
+      <p class="dias">${esc(nv.dias)}</p>
+      <p class="resumo">${esc(nv.resumo)}</p>
+      <p class="coladas">${qtd}</p>
+      <ol class="grade">${celulas}</ol></section>`;
+  });
+  document.getElementById("indice").innerHTML = indice;
+  document.getElementById("paginas").innerHTML = paginas;
+  document.getElementById("n-coladas").textContent = coladas;
+  document.getElementById("n-total").textContent = total;
+  document.getElementById("barra").style.width = (100 * coladas / total) + "%";
+
+  // Janela do vídeo
+  const dlg = document.getElementById("janela"), vid = document.getElementById("j-video");
+  const tNov = document.getElementById("j-novela"), tEp = document.getElementById("j-ep");
+  const bAnt = document.getElementById("j-ant"), bProx = document.getElementById("j-prox");
+  let atual = -1;
+
+  function tocar(i) {
+    const p = prontos[i]; if (!p) return;
+    atual = i;
+    tNov.textContent = p.novela; tEp.textContent = p.ep;
+    vid.poster = M + p.capa; vid.src = M + p.video; vid.muted = false;
+    const pr = vid.play(); if (pr) pr.catch(() => {}); // se o navegador barrar, fica o play nativo
+    bAnt.disabled = i === 0; bProx.disabled = i === prontos.length - 1;
+  }
+  function abrir(i) {
+    if (!dlg.open) { history.pushState({album: 1}, ""); dlg.showModal(); }
+    tocar(i);
+  }
+  function fecharDeVez() {
+    vid.pause(); vid.removeAttribute("src"); vid.load();
+    if (dlg.open) dlg.close();
+    const b = document.querySelector(`.fig[data-i="${atual}"]`); if (b) b.focus({preventScroll: true});
+  }
+  // Fechar sempre passa pelo histórico, para o "voltar" do celular e o botão Fechar darem no mesmo.
+  function fechar() { if (history.state && history.state.album) history.back(); else fecharDeVez(); }
+
+  if (history.state && history.state.album) history.replaceState(null, "");
+  document.addEventListener("click", e => { const b = e.target.closest(".fig[data-i]"); if (b) abrir(+b.dataset.i); });
+  document.getElementById("j-fechar").addEventListener("click", fechar);
+  bAnt.addEventListener("click", () => tocar(atual - 1));
+  bProx.addEventListener("click", () => tocar(atual + 1));
+  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.classList.contains("caixa")) fechar(); });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); fechar(); });
+  window.addEventListener("popstate", () => { if (dlg.open) fecharDeVez(); });
+})();
+</script>
+</body>
+</html>
