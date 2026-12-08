@@ -111,7 +111,7 @@ dialog :focus-visible{outline-color:var(--champanhe)}
   <header class="capa">
     <div class="moldura">
       <p class="apresenta">Residencial Alta Vista apresenta</p>
-      <h1>Álbum das novelas de Marau</h1>
+      <h1>Capaz! Álbum das novelas</h1>
       <p class="conta"><strong id="n-coladas">0</strong> de <span id="n-total">0</span> figurinhas coladas</p>
       <div class="barra" aria-hidden="true"><span id="barra"></span></div>
       <p class="dica">Toque numa figurinha para assistir. As que faltam vão chegando a cada capítulo.</p>
@@ -239,7 +239,7 @@ const ALBUM = {
   let total = 1, coladas = 0;
 
   const a = ALBUM.abertura;
-  if (a.video) { coladas++; prontos.push({novela: "As novelas de Marau", ep: a.titulo, video: a.video, capa: a.capa}); }
+  if (a.video) { coladas++; prontos.push({novela: "Capaz!", ep: a.titulo, video: a.video, capa: a.capa}); }
   document.getElementById("abertura").innerHTML = a.video
     ? `<button class="fig" type="button" data-i="0" aria-label="Assistir ${esc(a.titulo)}">
          <span class="foto"><img src="${M + esc(a.capa)}" alt="" width="720" height="1280">${TOCA}</span>
