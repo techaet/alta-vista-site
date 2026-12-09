@@ -187,6 +187,7 @@ footer strong { color: var(--fg); }
       <div class="num"><span class="ico" aria-hidden="true">🏷️</span><strong id="n-custo">–</strong><span>custo de cada interessado</span></div>
       <div class="num"><span class="ico" aria-hidden="true">💰</span><strong id="n-investido">R$ 0</strong><span id="n-investido-sub">investidos até agora</span></div>
     </div>
+    <p class="nota" id="n-serie" hidden></p>
 
     <div class="cartao">
       <h3>Do anúncio até a venda</h3>
@@ -413,6 +414,12 @@ function montarPainel(d) {
   document.getElementById("n-leads").textContent = fmtN(t.leads);
   document.getElementById("n-custo").textContent = t.leads ? fmtR(Math.round((t.investido / t.leads) * 100) / 100) : "–";
   document.getElementById("n-investido").textContent = fmtR(Math.round(t.investido));
+  // divulgação da série Capaz! (só visualização de vídeo): fora dos números acima, para não pesar no custo de cada interessado
+  if (d.serie && d.serie.investido > 0) {
+    const ns = document.getElementById("n-serie");
+    ns.hidden = false;
+    ns.textContent = `À parte, na divulgação da série Capaz!: ${fmtR(Math.round(d.serie.investido))} investidos, ${fmtN(d.serie.alcance)} pessoas viram.`;
+  }
   if (c.status === "no_ar" && c.inicio) {
     const diasNoAr = Math.max(1, Math.ceil((new Date(d.atualizado) - new Date(c.inicio + "T00:00:00-03:00")) / 864e5));
     document.getElementById("n-investido-sub").textContent = `investidos em ${diasNoAr} ${diasNoAr > 1 ? "dias" : "dia"}`;
