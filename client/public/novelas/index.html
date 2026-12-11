@@ -305,11 +305,11 @@ const ALBUM = {
   "frase": "Capaz! Mini-novelas para assistir no celular, qual babado é o teu? 😂",
   "chamada": {"titulo": "Chamada das cinco novelas", "data": "seg, 07/12", "video": "cinco-novelas-de-marau-teaser.mp4?v=2", "capa": "cinco-novelas-de-marau-teaser-capa.jpg"},
   "novelas": [
-    {"slug": "a-outra-se-chama-alta", "titulo": "A outra se chama Alta", "dias": "Segundas e quintas", "hora": "19h",
+    {"slug": "a-outra-se-chama-alta", "titulo": "A outra se chama Alta", "dias": "Segundas e quintas", "hora": "19h", "solta": "2026-12-12T16:00:00-03:00",
      "frase": "Quem é a tal da Alta? 😂",
      "resumo": "A esposa lê no celular do marido: \"Linda. Vem hoje?\", de uma tal Alta V. A amiga atiça pelo telefone e ela vai atrás dele de disfarce.",
      "episodios": [
-      {"ep": 0, "data": "dom, 13/12", "video": "a-outra-se-chama-alta-teaser.mp4?v=3", "capa": "a-outra-se-chama-alta-teaser-capa.jpg"},
+      {"ep": 0, "data": "sáb, 12/12", "video": "a-outra-se-chama-alta-teaser.mp4?v=3", "capa": "a-outra-se-chama-alta-teaser-capa.jpg"},
       {"ep": 1, "data": "seg, 14/12", "video": "a-outra-se-chama-alta-cap1.mp4?v=5", "capa": "a-outra-se-chama-alta-capa.jpg?v=2"},
       {"ep": 2, "data": "qui, 17/12", "video": "a-outra-se-chama-alta-cap2.mp4?v=3", "capa": "a-outra-se-chama-alta-cap2-capa.jpg?v=2"},
       {"ep": 3, "data": "seg, 21/12", "video": "a-outra-se-chama-alta-cap3.mp4", "capa": "a-outra-se-chama-alta-cap3-capa.jpg"}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]},
@@ -337,7 +337,7 @@ const ALBUM = {
       {"ep": 1, "data": "qua, 16/12", "video": "dormindo-com-o-inimigo-cap1.mp4?v=4", "capa": "dormindo-com-o-inimigo-capa.jpg?v=2"},
       {"ep": 2, "data": "sáb, 19/12", "video": "dormindo-com-o-inimigo-cap2.mp4?v=3", "capa": "dormindo-com-o-inimigo-cap2-capa.jpg?v=2"},
       {"ep": 3, "data": "qua, 23/12", "video": "dormindo-com-o-inimigo-cap3.mp4", "capa": "dormindo-com-o-inimigo-cap3-capa.jpg"}, {"ep": 4}, {"ep": 5}, {"ep": 6}, {"ep": 7}, {"ep": 8}, {"ep": 9}, {"ep": 10}]},
-    {"slug": "os-casos-da-carla", "titulo": "Os casos da Carla", "dias": "Quartas e sábados", "hora": "12h",
+    {"slug": "os-casos-da-carla", "titulo": "Os casos da Carla", "dias": "Quartas e sábados", "hora": "12h", "solta": "2026-12-11T19:00:00-03:00",
      "frase": "A Carla tem uma planilha de casos 😂",
      "resumo": "A mãe abre o notebook da Carla e acha uma planilha chamada \"Casos\", cheia de nomes de homens.",
      "episodios": [
@@ -413,6 +413,10 @@ let total = 1, coladas = ch.video ? 1 : 0;
 $("#indice").innerHTML = ALBUM.novelas.map((n, k) =>
   `<li><a href="#${n.slug}"><span class="n">${k + 1}</span><span class="t">${esc(n.titulo)}</span><span class="bola">${SETA}</span></a></li>`).join("");
 
+/* decisão 17: teaser e caps. 1 a 3 abrem juntos, na hora do teaser nas redes ("solta") */
+/* shortcut: trava só na tela; o .mp4 abre por link direto até a Central (capaz-central) substituir esta página */
+const solta = n => !n.solta || Date.now() >= Date.parse(n.solta);
+ALBUM.novelas.forEach(n => { if (!solta(n)) n.episodios.forEach(e => delete e.video); });
 $("#paginas").innerHTML = ALBUM.novelas.map((n, k) => {
   const prontos = n.episodios.filter(e => e.video).length;
   total += n.episodios.length; coladas += prontos;
