@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,700&family=Manrope:wght@400;600;700;800&display=swap">
 <style>
 /* Desenho: álbum de papel creme (luxo editorial), cada novela é uma página com moldura dupla;
-   figurinhas são fotos com borda branca, levemente tortas, o teaser ocupa 2x2 como figurinha grande. */
+   figurinhas são fotos com borda branca, levemente tortas. Desde 11/12/2026 cada novela é uma sanfona (uma aberta por vez). */
 :root{
   --creme:#f7f5f0; --papel:#fcfbf7; --grafite:#2b2c2a; --mudo:#5e5b52;
   --ouro:#94702e; --ouro-txt:#765821; --champ:#d7b979; --zap:#1f7a4a;
@@ -111,66 +111,44 @@ footer a{color:inherit}
 .dividir .zap{flex:1 1 230px;white-space:nowrap}
 .dividir .nativo{flex:1 1 auto}
 
-/* figurinha especial */
-.especial{padding:56px 0 24px;text-align:center}
-.especial h2,.pagina h2{font:italic 700 34px/1.02 var(--serif);letter-spacing:-.02em;margin:12px 0 8px}
-.especial p{margin:0 auto 26px;color:var(--mudo);font-size:17px;max-width:28ch}
-.especial .fig{width:62%;margin:0 auto;padding:7px;
-  background:conic-gradient(from 210deg,#f3e3b8,#c9a45c,#fff6dc,#b8913f,#f3e3b8)}
-.especial .fig .tag{background:var(--grafite);color:var(--creme)}
-
-/* índice */
-.indice{padding:40px 0 8px}
-.indice h3{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-txt);margin:0 0 14px}
-.indice ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.indice a{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-height:56px;padding:8px 8px 8px 18px;border-radius:999px;
-  background:var(--papel);box-shadow:inset 0 0 0 1px rgba(43,44,42,.07),0 10px 24px -18px rgba(92,70,26,.4);
-  transition:transform .5s var(--ease)}
-.indice a:active{transform:scale(.98)}
-.indice .n{font:italic 700 20px/1 var(--serif);color:var(--ouro);width:20px}
-.indice .t{flex:1;font-weight:700;font-size:16px}
 .bola{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(148,112,46,.1);
   transition:transform .5s var(--ease)}
-.indice a:hover .bola{transform:translateY(2px) scale(1.06)}
 .bola svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-
-/* páginas das novelas */
-.pagina{padding-top:72px;scroll-margin-top:12px}
-.pagina .miolo{padding:26px 16px 22px}
-.cab{padding:0 6px 22px}
-.cab .resumo{margin:6px 0 14px;font-size:16px;color:var(--mudo)}
-.cab .meta{display:flex;flex-wrap:wrap;gap:8px}
-.cab .meta span{font-size:15px;font-weight:700;border-radius:999px;padding:6px 12px;background:rgba(148,112,46,.09);color:var(--ouro-txt)}
 
 .grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;grid-auto-flow:row dense}
 .grade li{display:flex;min-width:0}
-.grade li.grande{grid-column:span 2;grid-row:span 2}
 
 .fig{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:5px;border:0;border-radius:14px;background:#fff;cursor:pointer;
   transform:rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent;
   box-shadow:0 1px 2px rgba(60,46,18,.08),0 14px 26px -14px rgba(92,70,26,.45);
   transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.grande .fig{aspect-ratio:auto;height:100%;padding:7px}
 .fig img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#e9e3d4}
 .fig:hover{transform:rotate(0deg) translateY(-3px) scale(1.02);box-shadow:0 2px 4px rgba(60,46,18,.08),0 22px 34px -16px rgba(92,70,26,.5)}
 .fig:active{transform:rotate(0deg) scale(.97)}
 .tag{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px 5px 8px;
   background:rgba(252,251,247,.94);color:var(--grafite);font-size:15px;font-weight:800;line-height:1.1;box-shadow:0 4px 10px -4px rgba(0,0,0,.25)}
 .tag svg{width:12px;height:12px;fill:currentColor}
-.grande .tag{left:14px;top:14px;font-size:16px;padding:7px 12px 7px 10px}
-
-.vazio{width:100%;aspect-ratio:9/16;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px;
-  background:repeating-linear-gradient(135deg,rgba(148,112,46,.035) 0 8px,transparent 8px 16px);
-  outline:1.5px dashed rgba(148,112,46,.42);outline-offset:-1.5px}
-.vazio b{font:italic 600 40px/1 var(--serif);color:var(--ouro);opacity:.75}
-.vazio span{font-size:15px;line-height:1.2;color:var(--mudo);font-weight:600}
-.vazio.data span{color:var(--ouro-txt);font-weight:800}
-
-/* bilhete com dias e hora: cabe em 375 px (célula ~90 px) */
-.bilhete{width:100%;aspect-ratio:9/16;border-radius:6px;padding:10px 4px;display:flex;flex-direction:column;justify-content:center;gap:6px;
-  background:#fff8e6;transform:rotate(1.5deg);box-shadow:0 12px 22px -14px rgba(92,70,26,.45);text-align:center;overflow:hidden}
-.bilhete small{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ouro-txt)}
-.bilhete span{font:italic 600 15px/1.2 var(--serif);overflow-wrap:anywhere;hyphens:auto}
+/* sanfona (11/12/2026): uma novela aberta por vez */
+#paginas{padding-top:28px;display:grid;gap:10px}
+.san{border-radius:24px;background:var(--papel);scroll-margin-top:12px;
+  box-shadow:inset 0 0 0 1px rgba(43,44,42,.07),0 14px 30px -22px rgba(92,70,26,.4)}
+.san summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 12px 12px 14px;border-radius:24px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.san summary::-webkit-details-marker{display:none}
+.san summary img,.san .mini{flex:none;width:44px;height:78px;border-radius:8px;object-fit:cover;background:#e9e3d4}
+.san .mini{background:none;outline:1.5px dashed rgba(148,112,46,.42);outline-offset:-1.5px}
+.san .tit{flex:1;min-width:0}
+.san .tit b{display:block;font:italic 700 22px/1.08 var(--serif);letter-spacing:-.01em}
+.san .tit small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--mudo)}
+.san[open] summary .bola{transform:rotate(180deg)}
+.san .dentro{padding:2px 14px 16px}
+.san .resumo{margin:0 0 14px;font-size:16px;color:var(--mudo)}
+.san .nota{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ouro-txt)}
+.san .grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.san .fig{padding:3px;border-radius:10px}
+.san .fig img{border-radius:8px}
+.san .tag{left:50%;top:auto;bottom:8px;transform:translateX(-50%);padding:4px 8px;font-size:13px;white-space:nowrap}
+.san .tag svg{display:none}
 
 /* venda, só no fim */
 .venda{padding-top:80px}
@@ -249,13 +227,6 @@ footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));
     <div class="dividir" data-album></div>
     <a class="ig" data-ig="topo" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Seguir no Instagram</a>
   </header>
-
-  <section class="especial" id="especial" aria-labelledby="esp-t"></section>
-
-  <nav class="indice" aria-label="Novelas do álbum">
-    <h3>Neste álbum</h3>
-    <ol id="indice"></ol>
-  </nav>
 
   <div id="paginas"></div>
 
@@ -404,36 +375,33 @@ function figurinha(item, p, tag, r) {
 }
 
 const ch = ALBUM.chamada;
-$("#especial").innerHTML = `<span class="selo"><i></i>Figurinha brilhante</span>
-  <h2 id="esp-t">${esc(ch.titulo)}</h2><p>As cinco juntas, numa chamada só. Sai ${esc(ch.data)}.</p>
-  ${ch.video ? figurinha(ch, {id: "chamada", titulo: "As cinco novelas", ep: "Chamada, " + ch.data, frase: ALBUM.frase}, "Chamada", -2)
-             : `<div class="vazio data" style="width:62%;margin:0 auto"><b>★</b><span>Sai ${esc(ch.data)}</span></div>`}`;
-
 let total = 1, coladas = ch.video ? 1 : 0;
-$("#indice").innerHTML = ALBUM.novelas.map((n, k) =>
-  `<li><a href="#${n.slug}"><span class="n">${k + 1}</span><span class="t">${esc(n.titulo)}</span><span class="bola">${SETA}</span></a></li>`).join("");
-
 /* decisão 17: teaser e caps. 1 a 3 abrem juntos, na hora do teaser nas redes ("solta") */
 /* shortcut: trava só na tela; o .mp4 abre por link direto até a Central (capaz-central) substituir esta página */
 const solta = n => !n.solta || Date.now() >= Date.parse(n.solta);
 ALBUM.novelas.forEach(n => { if (!solta(n)) n.episodios.forEach(e => delete e.video); });
-$("#paginas").innerHTML = ALBUM.novelas.map((n, k) => {
-  const prontos = n.episodios.filter(e => e.video).length;
-  total += n.episodios.length; coladas += prontos;
-  const slots = n.episodios.map((e, j) => {
-    const cls = e.ep === 0 ? ' class="grande"' : "";
-    if (e.video) return `<li${cls}>${figurinha(e, {id: idEp(n.slug, e), titulo: n.titulo, ep: nomeEp(e) + (e.data ? ", " + e.data : ""), frase: n.frase}, curto(e), TORTO[j % TORTO.length])}</li>`;
-    return `<li${cls}><div class="vazio${e.data ? " data" : ""}"><b>${e.ep === 0 ? "T" : e.ep}</b>
-      <span>${e.data ? "Sai " + esc(e.data) : "Em breve"}</span></div></li>`;
-  }).join("");
-  return `<section class="pagina" id="${n.slug}" aria-labelledby="t-${n.slug}"><div class="casca"><div class="miolo">
-    <div class="cab"><span class="selo"><i></i>Novela ${k + 1} de ${ALBUM.novelas.length}</span>
-      <h2 id="t-${n.slug}">${esc(n.titulo)}</h2>
-      <p class="resumo">${esc(n.resumo)}</p>
-      <div class="meta"><span>${prontos} de ${n.episodios.length} coladas</span></div></div>
-    <ul class="grade">${slots}<li><div class="bilhete"><small>No ar</small><span>${esc(n.dias)}</span><span>${esc(n.hora)}</span></div></li></ul>
-  </div></div></section>`;
+
+/* sanfona: só entra na grade o que já tem vídeo; o que falta vira uma linha de texto */
+const sanfona = (id, titulo, sub, capa, corpo, aberta) => `<details class="san" id="${id}" name="novela"${aberta ? " open" : ""}>
+  <summary>${capa ? `<img src="${esc(M + capa)}" alt="" width="44" height="78" loading="lazy" decoding="async">` : `<span class="mini"></span>`}
+    <span class="tit"><b>${esc(titulo)}</b><small>${esc(sub)}</small></span><span class="bola">${SETA}</span></summary>
+  <div class="dentro">${corpo}</div></details>`;
+let abriu = false;
+$("#paginas").innerHTML = (ch.video ? sanfona("chamada-das-cinco", ch.titulo, "As cinco juntas, numa chamada só", ch.capa,
+  `<ul class="grade"><li>${figurinha(ch, {id: "chamada", titulo: "As cinco novelas", ep: "Chamada, " + ch.data, frase: ALBUM.frase}, "Chamada", -2)}</li></ul>`, false) : "") +
+ALBUM.novelas.map(n => {
+  const prontos = n.episodios.filter(e => e.video), falta = n.episodios.length - prontos.length, prox = n.episodios.find(e => !e.video);
+  total += n.episodios.length; coladas += prontos.length;
+  const figs = prontos.map((e, j) => `<li>${figurinha(e, {id: idEp(n.slug, e), titulo: n.titulo, ep: nomeEp(e) + (e.data ? ", " + e.data : ""), frase: n.frase}, curto(e), TORTO[j % TORTO.length])}</li>`).join("");
+  const nota = !prontos.length ? `O teaser e os primeiros capítulos abrem ${prox.data}.`
+    : !falta ? "" : prox.data ? `${nomeEp(prox)} sai ${prox.data}.` : `Mais ${falta} capítulos em breve.`;
+  const aberta = prontos.length > 0 && !abriu; if (aberta) abriu = true;
+  return sanfona(n.slug, n.titulo, prontos.length ? `${prontos.length} no ar · ${n.dias}, ${n.hora}` : `Estreia ${prox.data}`,
+    prontos.length ? (n.episodios.find(e => e.ep === 1 && e.video) || prontos[0]).capa : "",
+    `<p class="resumo">${esc(n.resumo)}</p>${figs ? `<ul class="grade">${figs}</ul>` : ""}${nota ? `<p class="nota">${esc(nota)}</p>` : ""}`, aberta);
 }).join("");
+/* link antigo /novelas/#<novela> abre a novela */
+{ const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
 
 $("#coladas").textContent = coladas;
 $("#placarTxt").textContent = `de ${total} figurinhas coladas`;
