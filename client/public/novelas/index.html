@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js), igual ao resto do site -->
+<!-- Aviso de cookies: precisa vir antes do Google tag e do pixel (define o consentimento) -->
+<script src="/cookies.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDYVYZG0WT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -17,6 +19,7 @@
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent', window.avConsent ? 'grant' : 'revoke');
   fbq('init', '989168169377888');
   fbq('track', 'PageView');
 </script>
