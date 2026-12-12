@@ -82,14 +82,19 @@ h1 span{display:block;color:var(--ouro);font-weight:500;font-size:.3em;line-heig
 .casca{border-radius:30px;padding:6px;background:rgba(43,44,42,.035);box-shadow:inset 0 0 0 1px rgba(43,44,42,.06)}
 .miolo{border-radius:24px;background:var(--papel);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 24px 48px -28px rgba(92,70,26,.28)}
 
-.placar .miolo{padding:18px 20px;display:flex;align-items:center;gap:16px}
-.placar b{font:italic 700 44px/1 var(--serif);color:var(--grafite)}
-.placar small{display:block;font-size:15px;color:var(--mudo);font-weight:600}
-.barra{flex:1;height:8px;border-radius:99px;background:rgba(148,112,46,.13);overflow:hidden;margin-top:8px}
-.barra i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--champ),var(--ouro));
-  transform-origin:left;transform:scaleX(var(--p,0));animation:enche 1.4s var(--ease) .3s backwards}
-@keyframes enche{from{transform:scaleX(0)}}
-.placar .txt{flex:1}
+/* cartaz da chamada, no lugar do placar (11/12/2026) */
+.cartaz{display:flex;align-items:center;gap:16px;width:100%;padding:12px;border:0;border-radius:26px;text-align:left;cursor:pointer;
+  background:var(--papel);box-shadow:inset 0 0 0 1px rgba(43,44,42,.07),0 24px 48px -28px rgba(92,70,26,.4);
+  -webkit-tap-highlight-color:transparent;transition:transform .5s var(--ease)}
+.cartaz:active{transform:scale(.98)}
+.cartaz .foto{flex:none;width:112px;aspect-ratio:9/16;border-radius:14px;padding:5px;transform:rotate(-2deg);
+  background:conic-gradient(from 210deg,#f3e3b8,#c9a45c,#fff6dc,#b8913f,#f3e3b8);box-shadow:0 14px 26px -14px rgba(92,70,26,.5)}
+.cartaz img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;background:#e9e3d4}
+.cartaz .txt{flex:1;min-width:0}
+.cartaz b{display:block;font:italic 700 26px/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 6px}
+.cartaz small{display:block;font-size:15px;color:var(--mudo);font-weight:600}
+.cartaz .ver{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--grafite);color:var(--creme);font-size:15px;font-weight:800}
+.cartaz .ver svg{width:12px;height:12px;fill:currentColor}
 
 /* botões de compartilhar (pílula com bolinha do ícone dentro) */
 .zap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;
@@ -220,10 +225,7 @@ footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));
     <a class="voltar" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao site</a><br>
     <h1>Capaz! <span>Mini-novelas para assistir no celular!</span></h1>
     <p class="lead">Cinco novelas de humor, um oferecimento do Residencial Alta Vista. Toque numa figurinha para assistir.</p>
-    <div class="casca placar" id="placar"><div class="miolo">
-      <b id="coladas">0</b>
-      <div class="txt"><small id="placarTxt">figurinhas coladas</small><div class="barra"><i></i></div></div>
-    </div></div>
+    <div id="cartaz"></div>
     <div class="dividir" data-album></div>
     <a class="ig" data-ig="topo" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Seguir no Instagram</a>
   </header>
@@ -274,7 +276,7 @@ const ALBUM = {
   "midia": "/criativos/novelas/media/",
   "site": "https://www.altavistamarau.com.br/novelas/",
   "frase": "Capaz! Mini-novelas para assistir no celular, qual babado é o teu? 😂",
-  "chamada": {"titulo": "Chamada das cinco novelas", "data": "seg, 07/12", "video": "cinco-novelas-de-marau-teaser.mp4?v=2", "capa": "cinco-novelas-de-marau-teaser-capa.jpg"},
+  "chamada": {"titulo": "Qual babado é o teu?", "apoio": "Traição, sogra enxerida e vizinha fofoqueira. Espia as cinco.", "data": "seg, 07/12", "video": "cinco-novelas-de-marau-teaser.mp4?v=2", "capa": "cinco-novelas-de-marau-teaser-capa.jpg"},
   "novelas": [
     {"slug": "a-nona-pulou-a-cerca", "titulo": "A nona pulou a cerca", "dias": "Segundas e quintas", "hora": "12h",
      "frase": "Olha o babado da nona 😂",
@@ -375,7 +377,11 @@ function figurinha(item, p, tag, r) {
 }
 
 const ch = ALBUM.chamada;
-let total = 1, coladas = ch.video ? 1 : 0;
+/* a chamada é o cartaz do topo e o primeiro vídeo da lista */
+if (ch.video) { PRONTOS.push({id: "chamada", titulo: "As cinco novelas", ep: "Chamada, " + ch.data, frase: ALBUM.frase, video: ch.video, capa: ch.capa});
+  $("#cartaz").innerHTML = `<button class="cartaz" type="button" data-i="0" aria-label="Assistir: ${esc(ch.titulo)}">
+    <span class="foto"><img src="${esc(M + ch.capa)}" alt="" width="720" height="1280"></span>
+    <span class="txt"><b>${esc(ch.titulo)}</b><small>${esc(ch.apoio)}</small><span class="ver">${PLAY}Assistir</span></span></button>`; }
 /* decisão 17: teaser e caps. 1 a 3 abrem juntos, na hora do teaser nas redes ("solta") */
 /* shortcut: trava só na tela; o .mp4 abre por link direto até a Central (capaz-central) substituir esta página */
 const solta = n => !n.solta || Date.now() >= Date.parse(n.solta);
@@ -387,11 +393,8 @@ const sanfona = (id, titulo, sub, capa, corpo, aberta) => `<details class="san" 
     <span class="tit"><b>${esc(titulo)}</b><small>${esc(sub)}</small></span><span class="bola">${SETA}</span></summary>
   <div class="dentro">${corpo}</div></details>`;
 let abriu = false;
-$("#paginas").innerHTML = (ch.video ? sanfona("chamada-das-cinco", ch.titulo, "As cinco juntas, numa chamada só", ch.capa,
-  `<ul class="grade"><li>${figurinha(ch, {id: "chamada", titulo: "As cinco novelas", ep: "Chamada, " + ch.data, frase: ALBUM.frase}, "Chamada", -2)}</li></ul>`, false) : "") +
-ALBUM.novelas.map(n => {
+$("#paginas").innerHTML = ALBUM.novelas.map(n => {
   const prontos = n.episodios.filter(e => e.video), falta = n.episodios.length - prontos.length, prox = n.episodios.find(e => !e.video);
-  total += n.episodios.length; coladas += prontos.length;
   const figs = prontos.map((e, j) => `<li>${figurinha(e, {id: idEp(n.slug, e), titulo: n.titulo, ep: nomeEp(e) + (e.data ? ", " + e.data : ""), frase: n.frase}, curto(e), TORTO[j % TORTO.length])}</li>`).join("");
   const nota = !prontos.length ? `O teaser e os primeiros capítulos abrem ${prox.data}.`
     : !falta ? "" : prox.data ? `${nomeEp(prox)} sai ${prox.data}.` : `Mais ${falta} capítulos em breve.`;
@@ -403,10 +406,6 @@ ALBUM.novelas.map(n => {
 /* link antigo /novelas/#<novela> abre a novela */
 { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
 
-$("#coladas").textContent = coladas;
-$("#placarTxt").textContent = `de ${total} figurinhas coladas`;
-$("#placar").style.setProperty("--p", coladas / total);
-$("#placar").setAttribute("aria-label", `${coladas} de ${total} figurinhas coladas`);
 
 /* janela do episódio: abrir, trocar, fechar (botão, fora, Esc, voltar do celular); o hash leva o id do episódio */
 const tv = $("#tv"), video = $("#video"), assistir = $("#assistir");
@@ -444,7 +443,7 @@ function fecharJa() {
 }
 function pedirFechar() { if (history.state && history.state.tv) history.back(); else fecharJa(); }
 
-document.addEventListener("click", e => { const b = e.target.closest(".fig"); if (b) abrir(+b.dataset.i, b); });
+document.addEventListener("click", e => { const b = e.target.closest(".fig,.cartaz"); if (b) abrir(+b.dataset.i, b); });
 assistir.addEventListener("click", () => { assistir.hidden = true; video.muted = false; video.play().catch(() => {}); });
 video.addEventListener("play", () => { assistir.hidden = true; });
 $("#fechar").addEventListener("click", pedirFechar);
@@ -459,7 +458,7 @@ function abrirPeloHash() {
   const alvo = PRONTOS.findIndex(p => "#" + p.id === location.hash);
   if (alvo < 0 || tv.open) return false;
   history.replaceState(null, "", location.pathname + location.search);
-  abrir(alvo, document.querySelector(`.fig[data-i="${alvo}"]`));
+  abrir(alvo, document.querySelector(`[data-i="${alvo}"]`));
   return true;
 }
 /* ig.json: link do reel de cada episódio já publicado, gravado pela fila na VPS (não vem do repo) */
