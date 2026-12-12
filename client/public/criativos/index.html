@@ -46,6 +46,15 @@ h3 { font-size: 1rem; margin: 0; font-weight: 700; }
 .nota { margin: 0; color: var(--muted); font-size: 13.5px; }
 .cartao { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 
+/* novelas Capaz! (números da central, de hora em hora) */
+.nov { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.nov col.c1 { width: 25%; }
+.nov th { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: right; padding: 0 0 6px 4px; vertical-align: bottom; line-height: 1.2; }
+.nov th:first-child, .nov td:first-child { text-align: left; padding-left: 0; }
+.nov td { text-align: right; padding: 7px 0 7px 4px; border-top: 1px solid var(--line); white-space: nowrap; }
+.nov td.sem { color: var(--muted); font-size: 11px; }
+.nov tfoot td { font-weight: 800; color: var(--gold); }
+
 /* status */
 .status { display: flex; align-items: center; gap: 12px; }
 .status .ponto { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; background: var(--amber); box-shadow: 0 0 0 5px rgba(232,176,74,.18); }
@@ -168,7 +177,7 @@ footer strong { color: var(--fg); }
   </header>
 
   <nav class="abas" aria-label="Seções">
-    <a href="#painel">Painel</a><a href="#anuncios">Anúncios no ar</a><a href="#pecas">As 8 peças</a><a href="#caminho">Como chegamos aqui</a>
+    <a href="#painel">Painel</a><a href="#anuncios">Anúncios no ar</a><a href="#pecas">As 8 peças</a><a href="#novelas">Novelas</a><a href="#caminho">Como chegamos aqui</a>
   </nav>
 
   <!-- PAINEL -->
@@ -262,6 +271,17 @@ footer strong { color: var(--fg); }
       <p class="nota">Quatro vídeos e quatro carrosséis, todos com a oferta logo na primeira imagem. Nos carrosséis, arraste para o lado. Toque nos vídeos para ouvir.</p>
     </div>
     <div id="feed" style="display:flex;flex-direction:column;gap:44px"></div>
+  </section>
+
+  <!-- NOVELAS -->
+  <section id="novelas">
+    <div class="secao-top">
+      <span class="rotulo">Novelas Capaz!</span>
+      <h2>Quem está assistindo às novelas</h2>
+      <p class="nota" id="nov-atualizado">Os números são atualizados de hora em hora.</p>
+    </div>
+    <div id="nov-lista" style="display:flex;flex-direction:column;gap:16px"><div class="cartao"><p class="nota">Carregando os números das novelas…</p></div></div>
+    <p class="nota"><b>Redes:</b> visualizações no Instagram e no Facebook, contadas pelo Meta. <b>Site:</b> quem começou o capítulo no álbum das novelas. <b>Até o fim:</b> quem assistiu até o final. <b>Botão:</b> quem tocou em "Fale direto com a construtora". <b>Envios:</b> quem mandou o capítulo para alguém pelo WhatsApp. Nenhum número identifica a pessoa.</p>
   </section>
 
   <!-- CAMINHO -->
@@ -475,6 +495,29 @@ Promise.all([ler("dados.json"), ler("dados-ao-vivo.json")]).then(([base, vivo]) 
   return d;
 }).then(montarPainel)
   .catch(() => { document.getElementById("status").innerHTML = "<div><b>Não foi possível carregar os números agora.</b><small>Tente recarregar a página.</small></div>"; });
+
+// novelas-numeros.json (gravado pela VPS de hora em hora, lido da central Capaz!). Sem o arquivo, o resto da página segue normal.
+ler("novelas-numeros.json").then((n) => {
+  const alvo = document.getElementById("nov-lista");
+  if (!n || !n.capitulos || !n.capitulos.length) {
+    alvo.innerHTML = `<div class="cartao"><p class="nota">Os números das novelas ainda não chegaram. Eles aparecem aqui assim que a central das novelas começar a contar.</p></div>`;
+    return;
+  }
+  const quando = new Date(n.atualizado);
+  document.getElementById("nov-atualizado").textContent = `Atualizado em ${quando.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}, às ${quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}. Os números são atualizados de hora em hora.`;
+  const cel = (v) => (v == null ? `<td class="sem">sem dado</td>` : `<td>${fmtN(v)}</td>`);
+  const soma = (caps, k) => (caps.every((c) => c[k] == null) ? null : caps.reduce((t, c) => t + (c[k] || 0), 0));
+  const novelas = [...new Set(n.capitulos.map((c) => c.novela))];
+  alvo.innerHTML = novelas.map((slug) => {
+    const caps = n.capitulos.filter((c) => c.novela === slug).sort((a, b) => a.numero - b.numero);
+    const linha = (rotulo, o) => `<tr><td>${rotulo}</td>${cel(o.redes)}${cel(o.comecaram)}${cel(o.terminaram)}${cel(o.botao)}${cel(o.compartilharam)}</tr>`;
+    const total = Object.fromEntries(["redes", "comecaram", "terminaram", "botao", "compartilharam"].map((k) => [k, soma(caps, k)]));
+    return `<div class="cartao"><h3>${caps[0].titulo}</h3>
+      <table class="nov"><colgroup><col class="c1"><col><col><col><col><col></colgroup><thead><tr><th scope="col">Capítulo</th><th scope="col">Redes</th><th scope="col">Site</th><th scope="col">Até o fim</th><th scope="col">Botão</th><th scope="col">Envios</th></tr></thead>
+      <tbody>${caps.map((c) => linha(c.capitulo, c)).join("")}</tbody>
+      ${caps.length > 1 ? `<tfoot>${linha("Total", total)}</tfoot>` : ""}</table></div>`;
+  }).join("");
+});
 </script>
 
 </body>
