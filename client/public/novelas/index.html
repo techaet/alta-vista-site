@@ -106,12 +106,9 @@ h1 span{display:block;color:var(--ouro);font-weight:500;font-size:.3em;line-heig
   padding:5px 18px;background:rgba(43,44,42,.07);color:var(--grafite);font-size:15px;font-weight:800;transition:transform .5s var(--ease)}
 .dividir{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 /* portas para o Instagram (07/12/2026) */
-.ig{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:8px;border-radius:999px;text-decoration:none;
-  padding:5px 20px;background:linear-gradient(90deg,#f58529,#dd2a7b 45%,#8134af);color:#fff;font-size:16px;font-weight:800;transition:transform .5s var(--ease)}
-.ig:active,.ig-mini:active{transform:scale(.97)}
-.ig svg,.ig-mini svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ig-mini:active{transform:scale(.97)}
+.ig-mini svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .ig-mini{flex:0 0 54px;width:54px;min-height:54px;display:grid;place-items:center;border-radius:999px;color:#fff;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af)}
-.ig-nota{margin:18px 0 0;text-align:center;font-size:15px;color:var(--grafite);opacity:.8}
 footer a{color:inherit}
 .dividir .zap{flex:1 1 230px;white-space:nowrap}
 .dividir .nativo{flex:1 1 auto}
@@ -148,7 +145,15 @@ footer a{color:inherit}
 .san[open] summary .bola{transform:rotate(180deg)}
 .san .dentro{padding:2px 14px 16px}
 .san .resumo{margin:0 0 14px;font-size:16px;color:var(--mudo)}
-.san .nota{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ouro-txt)}
+/* 11/12/2026 (opção C): nada de botão de rede solto no álbum; o Instagram mora no próximo capítulo da novela aberta, o WhatsApp no vídeo */
+.avise{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 10px 10px 14px;border-radius:18px;background:rgba(148,112,46,.08);
+  text-decoration:none;color:inherit;transition:transform .5s var(--ease)}
+.avise:active{transform:scale(.98)}
+.avise .t{flex:1;font-size:15px;line-height:1.3}
+.avise .t b{display:block;color:var(--ouro-txt)}
+.avise .t span{color:var(--mudo);font-weight:600}
+.avise .o{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af)}
+.avise .o svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .san .grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
 .san .fig{padding:3px;border-radius:10px}
 .san .fig img{border-radius:8px}
@@ -160,14 +165,10 @@ footer a{color:inherit}
 .venda .miolo{padding:24px 20px;text-align:center}
 .venda p{margin:0 0 16px;font-size:16px;color:var(--mudo)}
 .venda p b{color:var(--grafite)}
-.venda .acoes{display:grid;gap:8px}
 .venda a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-size:15px;font-weight:800;text-decoration:none;
   transition:transform .5s var(--ease)}
 .venda a:active{transform:scale(.97)}
 .venda .a1{background:var(--grafite);color:var(--creme)}
-.venda .a2{background:rgba(148,112,46,.1);color:var(--ouro-txt)}
-.fim{padding-top:56px}
-.fim h2{font:italic 700 28px/1.1 var(--serif);margin:0;text-align:center}
 
 footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--mudo);font-size:15px}
 
@@ -226,28 +227,16 @@ footer{padding-top:56px;padding-bottom:calc(40px + env(safe-area-inset-bottom));
     <h1>Capaz! <span>Mini-novelas para assistir no celular!</span></h1>
     <p class="lead">Cinco novelas de humor, um oferecimento do Residencial Alta Vista. Toque numa figurinha para assistir.</p>
     <div id="cartaz"></div>
-    <div class="dividir" data-album></div>
-    <a class="ig" data-ig="topo" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Seguir no Instagram</a>
   </header>
 
   <div id="paginas"></div>
 
-  <section class="fim" aria-labelledby="fim-t">
-    <h2 id="fim-t">Mande o álbum para alguém</h2>
-    <div class="dividir" data-album></div>
-    <p class="ig-nota">Capítulo novo sai primeiro no Instagram. Siga para não perder.</p>
-    <a class="ig" data-ig="fim" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Seguir @altavista_fz</a>
-  </section>
-
   <aside class="venda" aria-label="Sobre o Residencial Alta Vista"><div class="casca"><div class="miolo">
     <p><b>Gostou?</b> As novelas são um oferecimento do Residencial Alta Vista: apartamentos prontos em Marau.</p>
-    <div class="acoes">
-      <a class="a1" href="/disponibilidade">Ver os apartamentos</a>
-      <a class="a2" href="https://wa.me/5551995063600" target="_blank" rel="noopener">Falar com a construtora</a>
-    </div>
+    <a class="a1" href="https://wa.me/5551995063600" target="_blank" rel="noopener">Falar com a construtora</a>
   </div></div></aside>
 </main>
-<footer>Residencial Alta Vista, Marau/RS · Personagens de ficção · <a data-ig="rodape" href="https://www.instagram.com/altavista_fz/" target="_blank" rel="noopener">Instagram @altavista_fz</a></footer>
+<footer>Residencial Alta Vista, Marau/RS · Personagens de ficção</footer>
 
 <dialog id="tv" aria-labelledby="tvTitulo">
   <div class="tela">
@@ -361,10 +350,6 @@ function botoesDividir(frase, url, id, novela, episodio) {
       };
     }};
 }
-document.querySelectorAll("[data-album]").forEach(box => {
-  const d = botoesDividir(ALBUM.frase, ALBUM.site, "album", "Álbum", "todos");
-  box.innerHTML = d.html; d.ligar(box);
-});
 
 /* lista plana do que está pronto, na ordem do álbum (para anterior/próximo e link direto) */
 const PRONTOS = [];
@@ -396,12 +381,12 @@ let abriu = false;
 $("#paginas").innerHTML = ALBUM.novelas.map(n => {
   const prontos = n.episodios.filter(e => e.video), falta = n.episodios.length - prontos.length, prox = n.episodios.find(e => !e.video);
   const figs = prontos.map((e, j) => `<li>${figurinha(e, {id: idEp(n.slug, e), titulo: n.titulo, ep: nomeEp(e) + (e.data ? ", " + e.data : ""), frase: n.frase}, curto(e), TORTO[j % TORTO.length])}</li>`).join("");
-  const nota = !prontos.length ? `O teaser e os primeiros capítulos abrem ${prox.data}.`
-    : !falta ? "" : prox.data ? `${nomeEp(prox)} sai ${prox.data}.` : `Mais ${falta} capítulos em breve.`;
+  const nota = !prontos.length ? `O teaser e os primeiros capítulos abrem ${prox.data}`
+    : !falta || !prox.data ? `Próximos capítulos: ${n.dias.toLowerCase()}, ${n.hora}` : `${nomeEp(prox)} sai ${prox.data}`;
   const aberta = prontos.length > 0 && !abriu; if (aberta) abriu = true;
   return sanfona(n.slug, n.titulo, prontos.length ? `${prontos.length} no ar · ${n.dias}, ${n.hora}` : `Estreia ${prox.data}`,
     prontos.length ? (n.episodios.find(e => e.ep === 1 && e.video) || prontos[0]).capa : "",
-    `<p class="resumo">${esc(n.resumo)}</p>${figs ? `<ul class="grade">${figs}</ul>` : ""}${nota ? `<p class="nota">${esc(nota)}</p>` : ""}`, aberta);
+    `<p class="resumo">${esc(n.resumo)}</p>${figs ? `<ul class="grade">${figs}</ul>` : ""}<a class="avise" data-ig="novela" href="${IG_PERFIL}" target="_blank" rel="noopener"><span class="t"><b>${esc(nota)}</b><span>Siga no Instagram para não perder</span></span><span class="o">${IG_ICO}</span></a>`, aberta);
 }).join("");
 /* link antigo /novelas/#<novela> abre a novela */
 { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; }
