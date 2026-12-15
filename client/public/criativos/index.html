@@ -225,8 +225,8 @@ footer strong { color: var(--fg); }
   <section id="anuncios">
     <div class="secao-top">
       <span class="rotulo">Anúncios no ar</span>
-      <h2>Os 3 anúncios no ar</h2>
-      <p class="nota">É assim que eles aparecem no celular. Desde 04/12 é uma campanha só, com R$&nbsp;40 por dia. Os três abrem um formulário curto (nome, e-mail e WhatsApp), e quem preenche recebe o simulador de parcela na hora e no WhatsApp.</p>
+      <h2>Os 4 anúncios no ar</h2>
+      <p class="nota">É assim que eles aparecem no celular. Desde 15/12 é uma campanha só, com R$&nbsp;40 por dia. Os quatro abrem um formulário com 3 perguntas (quando pretende se mudar, se a entrada de R$&nbsp;82 mil cabe no plano e qual andar interessa), para chegar à construtora quem está pronto para visitar.</p>
     </div>
 
     <div class="cartao">
@@ -303,15 +303,18 @@ footer strong { color: var(--fg); }
 
 <script>
 const ANUNCIOS = [
-  { id: "s1", nome: "Sair do aluguel", midia: "ad-s1", video: true, thumb: "media/ad-s1.webp",
-    titulo: "Simule sua parcela no Alta Vista",
-    texto: "Sair do aluguel começa com uma conta: quanto de renda a família precisa. Simule em 1 minuto no Alta Vista.<br><br>Apartamento pronto em Marau: 2 dormitórios com suíte, sacada com churrasqueira, elevador e 2 vagas de garagem. 80% do prédio já vendido.<br><br>Toque em Saiba mais e receba o simulador.", botao: "Saiba mais" },
-  { id: "s2", nome: "Minha Casa Minha Vida", midia: "ad-s2", video: true, thumb: "media/ad-s2.webp",
-    titulo: "Simule o Minha Casa Minha Vida no Alta Vista",
-    texto: "80% de quem comprou no Alta Vista financiou pelo Minha Casa Minha Vida. Veja em 1 minuto a sua faixa, a entrada e a parcela.<br><br>O Alta Vista entra na Faixa 4: renda familiar de R$ 9,6 mil a R$ 13 mil, juros de 10,5% ao ano para quem tem FGTS e até 35 anos para pagar.<br><br>Toque em Saiba mais e receba o simulador.", botao: "Saiba mais" },
-  { id: "s3", nome: "Pronto reduz o risco", midia: "ad-s3", video: true, thumb: "media/ad-s3.webp",
-    titulo: "Apartamento pronto: simule a parcela",
-    texto: "Pronto, documentado e com moradores: você vê o apartamento antes de assinar e já sabe o preço. Simule sua parcela em 1 minuto.<br><br>Restam 4 no Alta Vista, a partir de R$ 410 mil. 2 dormitórios com suíte, sacada com churrasqueira, elevador e 2 vagas.<br><br>Toque em Saiba mais e receba o simulador.", botao: "Saiba mais" },
+  { id: "f1", nome: "Pronto pra morar", midia: "ad-f1", video: true, thumb: "media/ad-f1.webp",
+    titulo: "Pronto pra morar em Marau",
+    texto: "Pra quem quer se mudar nos próximos meses e não quer correr risco de obra: o Alta Vista, em Marau, está pronto. Tu vê o apartamento antes de assinar e o preço está fechado. 80% já foi vendido e tu fala direto com a construtora. Entrada a partir de R$ 82 mil. 2 dormitórios com suíte, sacada com churrasqueira, elevador e 2 vagas.<br><br>Toca no botão e agenda a visita." },
+  { id: "f2", nome: "1º apê pelo Minha Casa Minha Vida", midia: "ad-f2", video: true, thumb: "media/ad-f2.webp",
+    titulo: "1º apê pelo MCMV em Marau",
+    texto: "Pra casal que vai comprar o primeiro apê pelo Minha Casa Minha Vida, com renda familiar a partir de R$ 9,6 mil. O Alta Vista entra na Faixa 4 e está pronto: dá pra se mudar assim que o financiamento sair. 80% de quem comprou aqui usou o MCMV. Entrada a partir de R$ 82 mil.<br><br>Toca no botão e agenda a visita.<br><br>Imagens de interiores: projeto da arquiteta Anaise Breda." },
+  { id: "f3", nome: "5º ou 6º andar, com vista", midia: "ad-f3", video: true, thumb: "media/ad-f3.webp",
+    titulo: "5º ou 6º andar, com vista",
+    texto: "Pra quem quer morar no alto e escolhe o apê pela vista: frente com pôr do sol ou fundos com nascer do sol e a cidade. Restam 4 no 5º e no 6º andar, de R$ 410 mil a R$ 425 mil, prontos. Sacada com churrasqueira e 2 vagas.<br><br>Toca no botão e agenda a visita." },
+  { id: "f4", nome: "Visitas esta semana", midia: "ad-f4", video: true, thumb: "media/ad-f4.webp",
+    titulo: "Visitas esta semana",
+    texto: "Pra quem já pesquisou apê em Marau e quer ver de perto esta semana. Restam só 4 e o prédio já está pronto: tu escolhe o andar na visita, com hora marcada, direto com a construtora.<br><br>Toca no botão e agenda a visita." },
 ];
 
 const PECAS = [
