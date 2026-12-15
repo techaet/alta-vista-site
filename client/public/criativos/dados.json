@@ -50,6 +50,16 @@
       "6º andar": 0,
       "Tanto faz": 0
     },
+    "mudar": {
+      "Em até 3 meses": 0,
+      "Em até 6 meses": 0,
+      "Ainda pesquisando": 0
+    },
+    "entrada": {
+      "Sim": 0,
+      "Sim, com FGTS": 0,
+      "Ainda não": 0
+    },
     "quando": {
       "Esta semana": 0,
       "Este mês": 0,

@@ -212,7 +212,7 @@ footer strong { color: var(--fg); }
     <div class="cartao">
       <h3>Qual anúncio traz mais interessados</h3>
       <div class="rank" id="rank"></div>
-      <p class="nota" style="margin-top:12px">Nos dois anúncios com formulário, interessado é quem deixou nome e telefone. Nos dois que levam ao site, é quem tocou no botão de WhatsApp do site.</p>
+      <p class="nota" style="margin-top:12px">Os quatro anúncios abrem o formulário: interessado é quem respondeu as 3 perguntas e deixou nome e telefone.</p>
     </div>
 
     <div class="cartao">
@@ -478,7 +478,12 @@ function montarPainel(d) {
   }).join("");
 
   const resp = document.getElementById("respostas");
-  const grupos = [["Qual andar interessa", d.respostas.andar], ["Quando quer visitar", d.respostas.quando], ["Como pretende pagar", d.respostas.pagar]];
+  // formulário com filtro (15/12) primeiro; as perguntas do formulário de novembro só aparecem se tiverem resposta
+  const tem = (g) => g && Object.values(g).some((v) => v > 0);
+  const grupos = [["Qual andar interessa", d.respostas.andar], ["Quando pretende se mudar", d.respostas.mudar],
+    ["A entrada de R$ 82 mil cabe no plano", d.respostas.entrada],
+    ["Quando quer visitar (formulário de novembro)", d.respostas.quando], ["Como pretende pagar (formulário de novembro)", d.respostas.pagar]]
+    .filter(([, g], i) => g && (i < 3 || tem(g)));
   resp.innerHTML = grupos.map(([t]) => `<div class="resp"><h3>${t}</h3><div class="funil"></div></div>`).join("");
   resp.querySelectorAll(".funil").forEach((f, i) => barras(f, Object.entries(grupos[i][1]).map(([nome, v]) => ({ nome, v }))));
   if (!t.leads) resp.insertAdjacentHTML("beforeend", `<div class="vazio">As respostas aparecem quando chegarem os primeiros interessados.</div>`);
