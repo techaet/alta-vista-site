@@ -2,6 +2,12 @@
 RewriteEngine On
 RewriteBase /
 
+# Novelas Capaz!: capítulo só aparece depois de sair nas redes, e só pela Central (/novelas), que tranca o que não saiu
+# (Leonardo, 15/12/2026). Os vídeos de capítulo e os álbuns de teste antigos desta pasta não são mais servidos;
+# as capas dos teasers (usadas na home) continuam.
+RewriteRule ^criativos/novelas/media/[^/]+-cap[0-9]+ - [R=404,L]
+RewriteRule ^criativos/novelas/album-[0-9]+/? https://www.altavistamarau.com.br/novelas/ [R=301,L]
+
 # Força https:// e www. como versão única e canônica
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^altavistamarau\.com\.br$ [NC]
